@@ -55,7 +55,7 @@ nav.scrolled{background:rgba(5,5,5,.78);backdrop-filter:blur(14px);padding:.9rem
 .big.folio{top:53%;z-index:3}
 .photo{position:absolute;left:50%;bottom:7%;height:84%;width:auto;max-width:none;z-index:2;transform:translateX(-50%) translate(var(--px,0px),var(--py,0px));
   filter:drop-shadow(-14px 0 26px rgba(70,120,255,.45)) drop-shadow(14px 0 30px rgba(255,90,40,.5)) drop-shadow(0 30px 60px rgba(0,0,0,.6))}
-.photo-front{z-index:4;pointer-events:none;clip-path:polygon(0% 58%,18% 55%,62% 57%,74% 52%,97% 52%,100% 60%,96% 71%,60% 73%,30% 75%,6% 75%,0% 70%)}
+.photo-front{z-index:4;pointer-events:none}
 .halo{position:absolute;left:50%;top:44%;width:min(70vw,640px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:1;pointer-events:none;
   background:radial-gradient(circle,rgba(226,104,58,.42),rgba(226,104,58,.12) 45%,transparent 70%);filter:blur(10px);animation:pulse 5s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
@@ -321,7 +321,7 @@ h2.reveal.in{transform:none;filter:none}
     <!-- TA PHOTO : photo.png (PNG détouré, fond transparent) dans le même dossier -->
     <img class="photo in-3" src="photo.webp" alt="Portrait de Georges Michel Ngor Ndene"
          onerror="this.style.display='none'">
-        <img class="photo photo-front in-3" src="photo.webp" alt="" aria-hidden="true">
+        <img class="photo photo-front in-3" src="photo-arms.webp" alt="" aria-hidden="true">
     <h1 class="big folio wipe" data-speed="-0.08"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Portfolio de Georges Michel Ngor Ndene</span><span aria-hidden="true">FOLIO</span></h1>
     <div class="handle in-5">
       <i class="dot tl"></i><i class="dot tm"></i><i class="dot tr"></i><i class="dot bl"></i><i class="dot bm"></i><i class="dot br"></i>
