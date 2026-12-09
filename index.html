@@ -1,487 +1,437 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-bg="noir">
 <head>
 <meta charset="UTF-8">
-<meta name="theme-color" content="#050505">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Georges Michel Ngor Ndene — Portfolio | Communication digitale & design</title>
+<meta name="theme-color" content="#0a0a0a">
+<title>Georges Ndene — Communication digitale, design & vidéo</title>
 <script>try{var b=localStorage.getItem("pf-bg");if(b)document.documentElement.dataset.bg=b}catch(e){}</script>
-<meta name="claude:search" content="Portfolio personnel sombre et chaleureux d'un chargé de communication digitale : grand titre PORTFOLIO en dégradé pêche, galerie de visuels, vidéos verticales et mur de publications Instagram filtrable. Ressemble à un site de designer graphique ou à une page Behance.">
-<meta name="description" content="Portfolio de Georges Michel Ngor Ndene, chargé de marketing et communication digitale à Dakar : réseaux sociaux, création graphique, photo et vidéo de terrain pour Nébéday et Maam Nature.">
+<meta name="description" content="Portfolio de Georges Michel Ngor Ndene, chargé de communication digitale à Dakar : visuels, photo, vidéo, chaînes YouTube et stratégie pour Nébéday et Maam Nature.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#050505;--bg-2:#121212;--text:#f4f4f4;--muted:rgba(244,244,244,.6);--line:rgba(var(--fg),.1);
-  --fg:255,255,255;--bgrgb:5,5,5;--glow:255,255,255;--ink:#050505;--accent:#ffffff;
-  --peach-1:#ffffff;--peach-2:#bdbdbd;--peach-3:#ffffff;--g1:#ffffff;--g2:#8c8c8c;
-  --grad:linear-gradient(90deg,var(--g1),var(--g2));
-  --display:'Big Shoulders Display',Impact,sans-serif;--body:'Outfit',system-ui,sans-serif;
-  color-scheme:dark;
+:root{--bg:#0a0a0a;--bg2:#141414;--card:#161616;--text:#f5f5f5;--muted:rgba(245,245,245,.62);--line:rgba(255,255,255,.1);--fg:255,255,255;--bgrgb:10,10,10;--inv:#0a0a0a;
+  --sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Instrument Serif',Georgia,serif;color-scheme:dark}
+:root[data-bg=blanc]{--bg:#f6f6f4;--bg2:#ececea;--card:#ffffff;--text:#0b0b0b;--muted:rgba(11,11,11,.62);--line:rgba(0,0,0,.1);--fg:0,0,0;--bgrgb:246,246,244;--inv:#f6f6f4;color-scheme:light}
+:root[data-bg=gris]{--bg:#262626;--bg2:#2f2f2f;--card:#313131;--text:#f2f2f2;--muted:rgba(242,242,242,.62);--line:rgba(255,255,255,.12);--fg:255,255,255;--bgrgb:38,38,38;--inv:#262626;color-scheme:dark}
+:root[data-bg=papier]{--bg:#ebe7de;--bg2:#e1dccf;--card:#f4f1ea;--text:#151515;--muted:rgba(21,21,21,.62);--line:rgba(0,0,0,.12);--fg:0,0,0;--bgrgb:235,231,222;--inv:#ebe7de;color-scheme:light}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);overflow-x:clip;transition:background-color .6s,color .6s}
+a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:6px}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--text);color:var(--inv);padding:8px 14px;border-radius:99px;z-index:200}.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1!important;filter:none!important;transform:none!important}}
+
+/* ---------- NAV ---------- */
+header.top{position:fixed;top:14px;left:0;right:0;z-index:60}
+.bar{width:min(1240px,94vw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:8px 10px 8px 12px;border-radius:99px;border:1px solid transparent;transition:background .4s,border-color .4s,backdrop-filter .4s}
+header.top.solid .bar{background:rgba(var(--bgrgb),.72);border-color:var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:700;letter-spacing:-.02em}
+.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top;background:var(--bg2)}
+.pill{position:relative;display:flex;gap:2px;padding:4px;border-radius:99px;border:1px solid var(--line);background:rgba(var(--fg),.03)}
+.pill a{position:relative;z-index:1;padding:.45rem 1rem;border-radius:99px;text-decoration:none;font-size:.9rem;color:var(--muted);transition:color .3s}
+.pill a.on{color:var(--inv)}
+.pill .ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:99px;background:var(--text);transition:left .45s cubic-bezier(.6,0,.2,1),width .45s cubic-bezier(.6,0,.2,1)}
+.icons{display:flex;gap:6px}
+.ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:.72rem;font-weight:700;text-decoration:none;background:none;color:var(--text);cursor:pointer;transition:background .3s,color .3s}
+.ic:hover{background:var(--text);color:var(--inv)}
+.burger{display:none}
+@media (max-width:900px){
+  .pill{position:fixed;inset:76px 4vw auto 4vw;flex-direction:column;padding:10px;border-radius:24px;background:rgba(var(--bgrgb),.96);backdrop-filter:blur(16px);opacity:0;pointer-events:none;transform:translateY(-10px);transition:.35s}
+  .pill a{padding:.9rem 1rem;font-size:1.05rem}.pill .ind{display:none}.pill a.on{color:var(--text);background:rgba(var(--fg),.08)}
+  header.top.open .pill{opacity:1;pointer-events:auto;transform:none}
+  .icons .soc{display:none}.burger{display:grid}
+  header.top .bar{background:rgba(var(--bgrgb),.72);border-color:var(--line);backdrop-filter:blur(16px)}
 }
-:root[data-bg=blanc]{--bg:#f5f5f3;--bg-2:#e8e8e5;--text:#0b0b0b;--muted:rgba(11,11,11,.62);--line:rgba(0,0,0,.12);--fg:0,0,0;--bgrgb:245,245,243;--glow:0,0,0;--ink:#ffffff;--accent:#0b0b0b;--peach-1:#0b0b0b;--peach-2:#4a4a4a;--peach-3:#0b0b0b;--g1:#0b0b0b;--g2:#6e6e6e;color-scheme:light}
-:root[data-bg=gris]{--bg:#2a2a2a;--bg-2:#333;--text:#f1f1f1;--muted:rgba(241,241,241,.62);--line:rgba(var(--fg),.12);--fg:255,255,255;--bgrgb:42,42,42;--glow:255,255,255;--ink:#2a2a2a;--accent:#ffffff;--peach-1:#ffffff;--peach-2:#c9c9c9;--peach-3:#ffffff;--g1:#ffffff;--g2:#9d9d9d;color-scheme:dark}
-:root[data-bg=papier]{--bg:#e9e5dc;--bg-2:#dcd7cb;--text:#141414;--muted:rgba(20,20,20,.62);--line:rgba(0,0,0,.13);--fg:0,0,0;--bgrgb:233,229,220;--glow:0,0,0;--ink:#e9e5dc;--accent:#141414;--peach-1:#141414;--peach-2:#4d4a44;--peach-3:#141414;--g1:#141414;--g2:#7a756b;color-scheme:light}
-body,nav.scrolled,.glass,.ai-grid li,.vcard,.chan{transition:background-color .6s ease,color .6s ease,border-color .6s ease}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;line-height:1.6}
-a{color:inherit}
-img{display:block;max-width:100%}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px;z-index:200}
-.skip:focus{left:8px}
 
-/* Curseur personnalisé (souris uniquement) */
-.cursor,.cursor-dot{opacity:0;position:fixed;top:0;left:0;pointer-events:none;z-index:300;border-radius:50%;transform:translate(-50%,-50%)}
-.cursor{width:38px;height:38px;border:1px solid rgba(var(--fg),.5);transition:width .25s,height .25s,background .25s}
-.cursor-dot{width:6px;height:6px;background:var(--accent)}
-.cursor.big{width:70px;height:70px;background:rgba(var(--glow),.12)}
-@media (hover:none),(pointer:coarse){.cursor,.cursor-dot{display:none}}
-
-/* NAV */
-nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1.5rem 1rem;transition:background .4s,padding .4s}
-nav.scrolled{background:rgba(var(--bgrgb),.78);backdrop-filter:blur(14px);padding:.9rem 1rem;border-bottom:1px solid var(--line)}
-.links{display:flex;gap:clamp(.9rem,3vw,2.8rem)}
-.links a{color:var(--peach-2);text-decoration:none;font-weight:500;letter-spacing:.06em;font-size:clamp(.78rem,1.1vw,.95rem);text-transform:uppercase;position:relative;transition:color .3s}
-.links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--accent);transition:width .3s}
-.links a:hover{color:var(--peach-3)}
-.links a:hover::after,.links a.active::after{width:100%}
-.links a.active{color:var(--accent);font-weight:600}
-.burger{display:none;position:absolute;right:1.2rem;background:none;border:0;cursor:pointer;width:34px;height:26px}
-.burger span{display:block;height:2px;background:var(--peach-2);margin:6px 0;transition:.3s}
-
-/* HERO */
-.hero{position:relative;min-height:100vh;overflow:hidden;padding-top:5rem;
-  background:radial-gradient(circle at 96% 50%,rgba(var(--glow),.45),transparent 34%),radial-gradient(circle at 8% 92%,rgba(var(--glow),.12),transparent 40%),var(--bg)}
-.stage{position:relative;width:min(1000px,94vw);margin:0 auto;height:clamp(620px,118vw,1200px);max-height:1200px}
-.eyebrow{position:absolute;top:1%;left:2%;font-size:clamp(1rem,2.4vw,1.9rem);letter-spacing:.04em;z-index:5}
-.big{position:absolute;left:0;right:0;font-family:var(--display);font-weight:900;line-height:.85;text-align:center;font-size:clamp(5rem,40vw,30rem);letter-spacing:-.01em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;will-change:transform}
-.big.port{top:6%;z-index:1;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 45%,transparent 100%)}
-.big.folio{top:53%;z-index:3}
-.photo{position:absolute;left:50%;bottom:7%;height:84%;width:auto;max-width:none;z-index:2;transform:translateX(-50%) translate(var(--px,0px),var(--py,0px));
-  filter:drop-shadow(-14px 0 26px rgba(var(--glow),.25)) drop-shadow(14px 0 30px rgba(var(--glow),.25)) drop-shadow(0 30px 60px rgba(0,0,0,.6))}
-.photo-front{z-index:4;pointer-events:none}
-.halo{position:absolute;left:50%;top:44%;width:min(70vw,640px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:1;pointer-events:none;
-  background:radial-gradient(circle,rgba(var(--glow),.42),rgba(var(--glow),.12) 45%,transparent 70%);filter:blur(10px);animation:pulse 5s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
-.ring{position:absolute;left:50%;top:44%;width:min(80vw,760px);aspect-ratio:1;border-radius:50%;border:1px dashed rgba(var(--fg),.18);transform:translate(-50%,-50%);z-index:1;animation:spin 60s linear infinite;pointer-events:none}
-.ring::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}
-@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.spark{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--peach-3);z-index:4;pointer-events:none;opacity:0;animation:twinkle 4s ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:0;transform:translateY(0) scale(.6)}50%{opacity:.9;transform:translateY(-24px) scale(1)}}
-.photo-hint{position:absolute;left:50%;top:42%;transform:translateX(-50%);z-index:2;text-align:center;color:var(--muted);font-size:.9rem;border:1px dashed rgba(var(--fg),.2);padding:1rem 1.4rem;border-radius:12px;display:none;background:rgba(0,0,0,.4)}
-.handle{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:1.4rem;padding:1.1rem 2.2rem;border:1px solid rgba(var(--fg),.35);white-space:nowrap;background:rgba(var(--bgrgb),.25);backdrop-filter:blur(4px)}
-.handle .dot{position:absolute;width:8px;height:8px;background:var(--text)}
-.handle .tl{top:-4px;left:-4px}.handle .tr{top:-4px;right:-4px}.handle .bl{bottom:-4px;left:-4px}.handle .br{bottom:-4px;right:-4px}.handle .tm{top:-4px;left:calc(50% - 4px)}.handle .bm{bottom:-4px;left:calc(50% - 4px)}
-.handle span{font-size:clamp(1rem,2.6vw,2rem);font-weight:500}
-.logo{width:clamp(44px,6.5vw,80px)}
-/* entrée en cascade */
-.in-1,.in-2,.in-3,.in-4,.in-5{opacity:0;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards}
-.wipe{animation:wipe 1.3s cubic-bezier(.77,0,.18,1) both}
-.big.port.wipe{animation-delay:.25s}.big.folio.wipe{animation-delay:.75s}
-@keyframes wipe{from{clip-path:inset(0 0 100% 0);letter-spacing:.12em;opacity:.2}to{clip-path:inset(0 0 -10% 0);letter-spacing:-.01em;opacity:1}}
-.photo.in-3{animation:photoIn 1.6s cubic-bezier(.2,.8,.2,1) .45s both}
-@keyframes photoIn{from{opacity:0;translate:0 90px;scale:.94;filter:blur(12px) drop-shadow(0 0 0 transparent)}to{opacity:1;translate:0 0;scale:1}}
-.in-1{animation-delay:.1s}.in-2{animation-delay:.3s}.in-3{animation-delay:.55s}.in-4{animation-delay:.8s}.in-5{animation-delay:1.05s}
-@keyframes rise{from{opacity:0;translate:0 60px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:blur(0)}}
-
-/* Sphères en verre irisé */
-.orb{position:absolute;border-radius:50%;z-index:4;pointer-events:none;
-  background:radial-gradient(circle at 30% 26%,#fff 0 6%,rgba(255,255,255,.35) 12%,transparent 26%),
-             radial-gradient(circle at 70% 80%,rgba(255,255,255,.35),transparent 42%),
-             conic-gradient(from 210deg,#1b1b1b,#8a8a8a,#f2f2f2,#5a5a5a,#d0d0d0,#1b1b1b);
-  box-shadow:inset -18px -26px 50px rgba(0,0,0,.7),inset 10px 12px 30px rgba(255,255,255,.25),0 0 60px rgba(var(--glow),.18);
-  opacity:.9;animation:float 9s ease-in-out infinite}
-.orb::after{content:"";position:absolute;inset:8%;border-radius:50%;border-top:2px solid rgba(255,255,255,.4);filter:blur(1px)}
-.orb.o1{width:220px;height:220px;top:-50px;left:-90px}
-.orb.o2{width:180px;height:180px;bottom:6%;right:-70px;animation-delay:-3s}
-.orb.o3{width:70px;height:70px;top:40%;right:6%;opacity:.65;animation-duration:12s;animation-delay:-6s}
-.orb.o4{width:40px;height:40px;top:22%;left:8%;opacity:.5;animation-duration:10s;animation-delay:-2s}
-@keyframes float{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(12px,-30px) rotate(25deg)}}
-
-/* SECTIONS */
-section.block{position:relative;padding:clamp(5rem,10vw,8rem) 7vw;border-top:1px solid var(--line)}
-.kicker{color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:.82rem;font-weight:500}
-h2{font-family:var(--display);font-weight:900;font-size:clamp(3rem,9vw,7rem);line-height:.92;margin:.4rem 0 1.6rem}
-.lead{max-width:62ch;color:var(--muted);font-size:1.06rem}
-.lead b{color:var(--text);font-weight:500}
-
-/* À propos */
-.about{display:grid;grid-template-columns:1fr 1.25fr;gap:4rem;align-items:center}
-.about-card{aspect-ratio:4/5;border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--line);
-  background:radial-gradient(circle at 70% 25%,rgba(var(--glow),.55),transparent 60%),var(--bg-2);display:flex;flex-direction:column;justify-content:flex-end;padding:2rem}
-.about-card img.pp{position:absolute;left:50%;bottom:0;height:92%;width:auto;max-width:none;transform:translateX(-50%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.about-card:hover img.pp{transform:translateX(-50%) scale(1.04)}
-.about-card .tag{z-index:2;text-shadow:none;background-color:transparent}
-.about-card::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(var(--bgrgb),.92));z-index:1}
-.about-card .tag{position:relative;font-family:var(--display);font-size:clamp(2rem,4vw,3.2rem);line-height:.95;font-weight:800}
-.about-card .tag small{display:block;font-family:var(--body);font-size:.9rem;font-weight:400;color:var(--muted);margin-top:.6rem}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.4rem}
-.stat b{display:block;font-family:var(--display);font-size:clamp(2.6rem,5vw,3.8rem);font-weight:900;line-height:1}
-.stat small{color:var(--muted);font-size:.85rem}
-.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:2rem}
-.chips span{border:1px solid var(--line);padding:.42rem 1rem;border-radius:99px;font-size:.85rem;color:var(--peach-2)}
-
-/* Expérience */
-.timeline{list-style:none;display:grid;gap:0;margin-top:1rem}
-.timeline li{display:grid;grid-template-columns:200px 1fr;gap:1.5rem;padding:1.6rem 0;border-top:1px solid var(--line)}
-.timeline .when{color:var(--accent);font-size:.9rem;font-weight:500;letter-spacing:.04em}
-.timeline h3{font-size:1.25rem;font-weight:600}
-.timeline h3 span{color:var(--peach-2);font-weight:400}
-.timeline p{color:var(--muted);margin-top:.3rem;max-width:70ch}
-
-/* Filtres */
-.filters{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:2rem}
-.filters button{background:none;border:1px solid var(--line);color:var(--text);padding:.55rem 1.2rem;border-radius:99px;font:inherit;font-size:.92rem;cursor:pointer;transition:.3s}
-.filters button[aria-pressed="true"],.filters button:hover{background:var(--accent);border-color:var(--accent);color:var(--ink)}
-.filters button small{opacity:.7;margin-left:.3rem}
-
-/* Galerie designs */
-.gallery{columns:4 240px;column-gap:1rem}
-.gallery figure{break-inside:avoid;margin-bottom:1rem;border-radius:16px;overflow:hidden;position:relative;cursor:zoom-in;border:1px solid var(--line);background:var(--bg-2)}
-.gallery img{width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.gallery figure:hover img{transform:scale(1.05)}
-.gallery figcaption{position:absolute;inset:auto 0 0 0;padding:2.2rem 1rem .9rem;background:linear-gradient(0deg,rgba(0,0,0,.88),transparent);font-size:.85rem;opacity:0;transform:translateY(10px);transition:.35s}
-.gallery figure:hover figcaption,.gallery figure:focus-visible figcaption{opacity:1;transform:none}
-.gallery figcaption b{display:block;font-family:var(--display);font-size:1.35rem;letter-spacing:.02em;font-weight:800}
-.gallery figure.hide{display:none}
-
-/* Vidéos */
-.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem}
-.vcard{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
-.vcard video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;display:block}
-.vcard.wide video{aspect-ratio:16/9}
-.vcard div{padding:.9rem 1rem}
-.vcard b{display:block;font-weight:600}
-.vcard small{color:var(--muted)}
-.vmissing{display:grid;place-items:center;aspect-ratio:9/16;color:var(--muted);font-size:.85rem;text-align:center;padding:1rem;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(var(--fg),.03) 14px 15px)}
-
-/* Instagram */
-/* Photos */
-.photos{columns:4 220px;column-gap:.8rem}
-.photos figure{break-inside:avoid;margin-bottom:.8rem;border-radius:14px;overflow:hidden;cursor:zoom-in;border:1px solid var(--line);position:relative}
-.photos img{width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.photos figure:hover img{transform:scale(1.06)}
-.photos figcaption{position:absolute;inset:auto 0 0 0;padding:1.6rem .8rem .6rem;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:.78rem;opacity:0;transition:.3s}
-.photos figure:hover figcaption{opacity:1}
-@media (hover:none){.photos figcaption,.gallery figcaption{opacity:1;transform:none}}
-/* Reels */
-.sub{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3vw,2.3rem);margin:3.5rem 0 1.2rem}
-.sub small{font-family:var(--body);font-size:.9rem;font-weight:400;color:var(--muted);margin-left:.5rem}
-.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
-.reels a{position:relative;display:block;aspect-ratio:9/14;border-radius:14px;overflow:hidden;border:1px solid var(--line);animation:pop .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*35ms)}
-.reels img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.reels a:hover img{transform:scale(1.07)}
-.reels .play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(var(--bgrgb),.6);border:1px solid rgba(var(--fg),.5);display:grid;place-items:center;font-size:.9rem;backdrop-filter:blur(4px);transition:.3s}
-.reels a:hover .play{background:var(--accent);transform:scale(1.12)}
-.reels .cap{position:absolute;inset:auto 0 0 0;padding:1.8rem .6rem .55rem;background:linear-gradient(transparent,rgba(var(--bgrgb),.9));font-size:.74rem;line-height:1.3}
-.reels .cap small{display:block;opacity:.7}
-.reels .acc{position:absolute;top:7px;left:7px;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:99px;background:rgba(var(--glow),.9)}
-/* YouTube */
-.yt-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:2.5rem;align-items:start}
-.yt-chan{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.6rem}
-.chan{display:flex;align-items:center;gap:1rem;padding:1rem 1.3rem;border-radius:16px;border:1px solid var(--line);background:rgba(var(--fg),.03);text-decoration:none;transition:.3s}
-.chan:hover{border-color:var(--text);transform:translateY(-3px)}
-.chan b{display:block;font-size:1.1rem}.chan small{color:var(--muted)}
-.yt-logo{width:52px;height:38px;border-radius:11px;background:#ff1f1f;display:grid;place-items:center;color:#fff;font-size:1rem;flex:none;box-shadow:0 8px 24px rgba(255,31,31,.35)}
-.yt-skills{list-style:none;display:flex;flex-wrap:wrap;gap:.55rem;align-content:start}
-.yt-skills li{padding:.5rem 1rem;border-radius:99px;border:1px solid var(--line);font-size:.88rem;color:var(--peach-2)}
-.ytgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
-.ytgrid a{display:block;text-decoration:none;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2);transition:transform .35s,border-color .35s}
-.ytgrid a:hover{transform:translateY(-6px);border-color:rgba(255,59,48,.6)}
-.ytgrid img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.ytgrid span{display:block;padding:.75rem .9rem;font-size:.88rem;line-height:1.35}
-@media (max-width:860px){.yt-head{grid-template-columns:1fr;gap:1.5rem}}
-@media (max-width:600px){.photos{columns:2;column-gap:.5rem}.photos figure{margin-bottom:.5rem}.reels{grid-template-columns:repeat(2,1fr)}.ytgrid{grid-template-columns:1fr}.gallery{columns:2;column-gap:.6rem}.gallery figure{margin-bottom:.6rem}.gallery figcaption b{font-size:1rem}}
-@media (min-width:601px) and (max-width:1024px){.gallery{columns:3}.photos{columns:3}.ytgrid{grid-template-columns:repeat(2,1fr)}}
-.ig-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin-bottom:2rem}
-.ig-stats div{padding:1.2rem 1rem;border-right:1px solid var(--line)}
-.ig-stats div:last-child{border-right:0}
-.ig-stats b{display:block;font-family:var(--display);font-size:2.6rem;font-weight:900;line-height:1}
-.ig-stats span{font-size:.85rem;color:var(--muted)}
-.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.6rem}
-.ig a{position:relative;display:block;aspect-ratio:8/9;border-radius:12px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line)}
-.ig img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.ig a:hover img,.ig a:focus-visible img{transform:scale(1.06)}
-.ig .badge{position:absolute;top:8px;right:8px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:rgba(var(--bgrgb),.75);color:#fff}
-.ig .badge.acc{left:8px;right:auto;background:rgba(var(--glow),.9)}
-.ig .cap{position:absolute;inset:auto 0 0 0;padding:2rem .7rem .6rem;background:linear-gradient(transparent,rgba(var(--bgrgb),.92));font-size:.78rem;line-height:1.3;opacity:0;transition:opacity .25s}
-.ig .cap small{display:block;opacity:.7;margin-top:2px}
-.ig a:hover .cap,.ig a:focus-visible .cap{opacity:1}
-@media (hover:none){.ig .cap{opacity:1}}
-.more-wrap{text-align:center;margin-top:2rem}
-
-/* Pourquoi moi */
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.3rem}
-.glass{padding:2rem;border-radius:22px;background:rgba(var(--fg),.035);border:1px solid var(--line);backdrop-filter:blur(12px);transition:transform .4s,border-color .4s;position:relative;overflow:hidden}
-.glass::before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;top:-80px;right:-80px;background:radial-gradient(circle,rgba(var(--glow),.35),transparent 70%);transition:.5s}
-.glass:hover{transform:translateY(-8px);border-color:rgba(var(--glow),.5)}
-.glass:hover::before{transform:scale(1.6)}
-.glass .num{font-family:var(--display);font-size:2.4rem;font-weight:900}
-.glass h3{font-size:1.15rem;margin:.6rem 0 .4rem;font-weight:600}
-.glass p{color:var(--muted);font-size:.93rem}
-.ai{margin-top:3rem;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:2.5rem;align-items:start;padding:2.2rem;border-radius:26px;border:1px solid rgba(var(--glow),.35);
-  background:radial-gradient(circle at 0% 0%,rgba(var(--glow),.22),transparent 55%),radial-gradient(circle at 100% 100%,rgba(var(--glow),.06),transparent 55%),rgba(var(--fg),.02);position:relative;overflow:hidden}
-.ai::before{content:"";position:absolute;inset:-1px;border-radius:26px;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--peach-1),var(--peach-3),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:border 6s linear infinite;pointer-events:none}
-@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
-@keyframes border{to{--a:360deg}}
-.ai-head h3{font-family:var(--display);font-weight:900;font-size:clamp(2.2rem,4.5vw,3.6rem);line-height:.95;margin:.4rem 0 .8rem}
-.ai-head p:last-child{color:var(--muted)}
-.ai-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.7rem}
-.ai-grid li{padding:1rem 1.1rem;border-radius:14px;background:rgba(var(--bgrgb),.55);border:1px solid var(--line);transition:transform .3s,border-color .3s}
-.ai-grid li:hover{transform:translateY(-4px);border-color:rgba(var(--glow),.6)}
-.ai-grid b{display:block;font-weight:600}
-.ai-grid small{color:var(--muted);font-size:.82rem;line-height:1.35;display:block;margin-top:.2rem}
-@media (max-width:860px){.ai{grid-template-columns:1fr;padding:1.5rem}}
-.tools{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.5rem}
-.tools span{padding:.55rem 1rem;border-radius:10px;border:1px solid var(--line);background:rgba(var(--fg),.03);font-size:.9rem}
-
-/* Formation */
-.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
-.edu article{padding-top:1.2rem;border-top:2px solid var(--peach-2)}
-.edu .when{color:var(--accent);font-size:.85rem}
-.edu h3{font-size:1.2rem;font-weight:600;margin:.4rem 0}
-.edu p{color:var(--muted);font-size:.93rem}
-
-/* Contact */
-.cta{text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 120%,rgba(var(--glow),.4),transparent 55%),var(--bg)}
-.cta h2{font-size:clamp(3.4rem,12vw,10rem)}
-.btn{display:inline-flex;align-items:center;gap:.7rem;padding:1.05rem 2.3rem;border-radius:99px;text-decoration:none;background:var(--grad);color:var(--ink);font-weight:600;font-size:1.02rem;border:0;cursor:pointer;font-family:inherit;transition:box-shadow .3s}
-.btn:hover{box-shadow:0 15px 50px rgba(var(--glow),.45)}
-.btn.ghost{background:none;color:var(--text);border:1px solid var(--line)}
-.contact-line{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;margin-top:1.5rem}
-.socials{display:flex;justify-content:center;gap:.8rem;margin-top:2.2rem;flex-wrap:wrap}
-.socials a{border:1px solid var(--line);padding:.6rem 1.3rem;border-radius:99px;text-decoration:none;color:var(--peach-2);transition:.3s}
-.socials a:hover{border-color:var(--accent);color:var(--text)}
-footer{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
-
-/* Lightbox */
-.lightbox{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.93);display:none;place-items:center;padding:2rem}
-.lightbox.open{display:grid}
-.lightbox img{max-height:82vh;max-width:min(92vw,1100px);border-radius:14px;margin:0 auto}
-.lightbox p{text-align:center;margin-top:1rem;color:var(--muted)}
-.lightbox p b{color:var(--text);font-weight:600}
-.lb-btn{position:absolute;background:rgba(var(--fg),.08);border:1px solid var(--line);color:#fff;width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer}
-.lb-close{top:1.2rem;right:1.2rem}.lb-prev{left:1.2rem;top:50%}.lb-next{right:1.2rem;top:50%}
-
-.bgbtn{position:fixed;left:1.1rem;bottom:1.1rem;z-index:70;display:flex;align-items:center;gap:.6rem;padding:.65rem 1rem .65rem .7rem;border-radius:99px;border:1px solid var(--line);background:rgba(var(--bgrgb),.78);color:var(--text);font:500 .88rem var(--body);cursor:pointer;backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.bgbtn .sw{display:flex;gap:7px;padding:0 2px}
-.bgbtn .sw i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(var(--fg),.35);transition:transform .3s}
-.bgbtn .sw i.on{transform:scale(1.25);outline:2px solid var(--text);outline-offset:1px}
-.bgbtn:hover{border-color:var(--text)}
-@media (max-width:600px){.bgbtn{left:.7rem;bottom:.7rem;padding:.55rem .8rem .55rem .6rem;font-size:.8rem}}
-.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:60}
-.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
-.marquee{overflow:hidden;border-block:1px solid var(--line);padding:1.1rem 0;background:var(--bg-2);transform:rotate(-2deg) scale(1.04);margin:-1rem 0 1rem}
-.marquee.alt{transform:rotate(1.5deg) scale(1.04);background:var(--accent);margin-top:-2.4rem;position:relative;z-index:2}
-.marquee .track{display:flex;width:max-content;gap:2.5rem;animation:slide 28s linear infinite;font-family:var(--display);font-weight:900;font-size:clamp(1.6rem,4vw,3rem);text-transform:uppercase;white-space:nowrap}
-.marquee.alt .track{animation-direction:reverse;color:var(--ink)}
-.marquee .track span:nth-child(even){-webkit-text-stroke:1px var(--peach-2);color:transparent}
-.marquee.alt .track span:nth-child(even){-webkit-text-stroke:1px var(--ink)}
-@keyframes slide{to{transform:translateX(-50%)}}
-h2.reveal{transform:translateY(60px) skewY(5deg);filter:blur(10px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1),filter 1s ease}
-h2.reveal.in{transform:none;filter:none}
-.tilt{transform-style:preserve-3d;will-change:transform;transition:transform .25s ease}
-.ig a{animation:pop .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*35ms)}
-@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
-.reveal{opacity:0;transform:translateY(46px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
-
-@media (max-width:860px){
-  .burger{display:block}
-  .links{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;background:rgba(var(--bgrgb),.97);transform:translateY(-110%);visibility:hidden;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s .5s}
-  .links a{font-size:1.5rem}
-  nav.open .links{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.7,0,.2,1)}
-  nav.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
-  nav.open .burger span:nth-child(2){opacity:0}
-  nav.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-  .about{grid-template-columns:1fr;gap:2.5rem}
-  .timeline li{grid-template-columns:1fr;gap:.3rem}
-  .handle{padding:.85rem 1.3rem;gap:.9rem}
-  .orb.o1{width:140px;height:140px}.orb.o2{width:110px;height:110px}
-  .stats{grid-template-columns:repeat(3,1fr);gap:.8rem}
-  .ig{grid-template-columns:repeat(2,1fr)}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.in-1,.in-2,.in-3,.in-4,.in-5,.reveal{opacity:1;transform:none}}
+/* ---------- Apparitions (flou → net) ---------- */
+.rv{opacity:0;filter:blur(14px);transform:translateY(28px);transition:opacity 1s ease,filter 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;filter:none;transform:none}
+.words span{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(.35em);transition:opacity .8s ease,filter .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.words.in span{opacity:1;filter:none;transform:none}
 </style>
 </head>
 <body>
-<a class="skip" href="#apropos">Aller au contenu</a>
-<div class="progress" aria-hidden="true"></div>
-<button class="bgbtn" id="bgbtn" type="button" aria-label="Changer le fond"><span class="sw" aria-hidden="true"><i style="background:#050505"></i><i style="background:#f5f5f3"></i><i style="background:#2a2a2a"></i><i style="background:#e9e5dc"></i></span><span id="bglabel">Fond : Noir</span></button><div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
+<a class="skip" href="#projets">Aller au contenu</a>
 
-<nav id="nav" aria-label="Navigation principale">
-  <div class="links">
-    <a href="#accueil" class="active">Accueil</a>
-    <a href="#apropos">À propos</a>
-    <a href="#visuels">Visuels</a>
-    <a href="#photos">Photos</a>
-    <a href="#videos">Vidéos</a>
-    <a href="#youtube">YouTube</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
-</nav>
-
-<header class="hero" id="accueil" data-section>
-  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div>
-  <div class="stage">
-    <div class="halo" aria-hidden="true"></div><div class="ring" aria-hidden="true"></div>
-    <div class="big port wipe" data-speed="0.15" aria-hidden="true">PORT</div>
-    <!-- TA PHOTO : photo.png (PNG détouré, fond transparent) dans le même dossier -->
-    <img class="photo in-3" src="photo.webp" alt="Portrait de Georges Michel Ngor Ndene"
-         onerror="this.style.display='none'">
-        <h1 class="big folio wipe" data-speed="-0.08"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Portfolio de Georges Michel Ngor Ndene</span><span aria-hidden="true">FOLIO</span></h1>
-    <div class="handle in-5">
-      <i class="dot tl"></i><i class="dot tm"></i><i class="dot tr"></i><i class="dot bl"></i><i class="dot bm"></i><i class="dot br"></i>
-      <svg class="logo" viewBox="0 0 100 70" aria-hidden="true">
-        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient></defs>
-        <path d="M50 4 L96 66 L62 66 L50 48 L38 66 L4 66 Z" fill="url(#g)"/><circle cx="50" cy="40" r="6" style="fill:var(--bg)"/>
-      </svg>
-      <span class="grad-text">@Georges_Ndene</span>
+<header class="top" id="top">
+  <div class="bar">
+    <a class="brand" href="#accueil"><img src="photo.webp" alt="">Georges Ndene<span style="opacity:.4">.</span></a>
+    <nav class="pill" id="pill" aria-label="Navigation principale">
+      <span class="ind" aria-hidden="true"></span>
+      <a href="#accueil" class="on">Accueil</a>
+      <a href="#apropos">À propos</a>
+      <a href="#expertises">Expertises</a>
+      <a href="#projets">Projets</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="icons">
+      <a class="ic soc" href="https://www.behance.net/georgesndene" target="_blank" rel="noopener" aria-label="Behance">Bē</a>
+      <a class="ic soc" href="https://www.instagram.com/nebeday/" target="_blank" rel="noopener" aria-label="Instagram Nébéday">Ig</a>
+      <a class="ic soc" href="https://www.youtube.com/@lederniersifflet-u2b" target="_blank" rel="noopener" aria-label="YouTube">Yt</a>
+      <button class="ic" id="bgbtn" type="button" aria-label="Changer le fond" title="Changer le fond"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+      <button class="ic burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
 
-<main>
-<div class="marquee" aria-hidden="true"><div class="track"><span>Community management</span><span>✦</span><span>Design graphique</span><span>✦</span><span>Montage vidéo</span><span>✦</span><span>Photo de terrain</span><span>✦</span><span>Motion design</span><span>✦</span><span>Gestion de chaînes YouTube</span><span>Miniatures YouTube</span><span>✦</span><span>Stratégie digitale</span><span>✦</span><span>Storytelling</span><span>✦</span><span>Community management</span><span>✦</span><span>Design graphique</span><span>✦</span><span>Montage vidéo</span><span>✦</span><span>Photo de terrain</span><span>✦</span><span>Motion design</span><span>✦</span><span>Miniatures YouTube</span><span>✦</span><span>Stratégie digitale</span><span>✦</span><span>Storytelling</span><span>✦</span></div></div>
-<div class="marquee alt" aria-hidden="true"><div class="track"><span>Community management</span><span>✦</span><span>Design graphique</span><span>✦</span><span>Montage vidéo</span><span>✦</span><span>Photo de terrain</span><span>✦</span><span>Motion design</span><span>✦</span><span>Miniatures YouTube</span><span>✦</span><span>Stratégie digitale</span><span>✦</span><span>Storytelling</span><span>✦</span><span>Community management</span><span>✦</span><span>Design graphique</span><span>✦</span><span>Montage vidéo</span><span>✦</span><span>Photo de terrain</span><span>✦</span><span>Motion design</span><span>✦</span><span>Miniatures YouTube</span><span>✦</span><span>Stratégie digitale</span><span>✦</span><span>Storytelling</span><span>✦</span></div></div>
-<section class="block" id="apropos" data-section>
-  <div class="about">
-    <div class="about-card reveal">
-      <img class="pp" src="photo.webp" alt="" loading="lazy">
-      <p class="tag grad-text">Communiquer,<br>c'est d'abord<br>comprendre.<small>Dakar, Sénégal · disponible pour vos projets</small></p>
-    </div>
-    <div class="reveal">
-      <p class="kicker">À propos</p>
-      <h2 class="grad-text">QUI SUIS-JE ?</h2>
-      <p class="lead">Je m'appelle <b>Georges Michel Ngor Ndene</b>, chargé de marketing et de communication digitale à Dakar.
-        Je combine créativité et <b>outils d'IA</b> pour transformer les objectifs d'une organisation en <b>histoires, visuels et vidéos</b> qui donnent envie d'agir :
-        stratégie, réseaux sociaux, création graphique, photo et vidéo de terrain, de l'idée jusqu'à l'analyse des résultats.</p>
-      <div class="stats">
-        <div class="stat"><b class="grad-text" data-count="122">0</b><small>publications Instagram en 8 mois</small></div>
-        <div class="stat"><b class="grad-text" data-count="2">0</b><small>marques + 1 chaîne YouTube</small></div>
-        <div class="stat"><b class="grad-text" data-count="5">0</b><small>expériences professionnelles</small></div>
-      </div>
-      <div class="chips">
-        <span>Community management</span><span>Création graphique</span><span>Montage vidéo</span><span>Photo de terrain</span>
-        <span>Miniatures YouTube</span><span>Identité visuelle</span><span>Google Ads</span><span>WordPress</span><span>Outils IA</span>
-      </div>
-    </div>
+<!-- ================= ACCUEIL ================= -->
+<style>
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:130px 0 60px;position:relative;overflow:hidden}
+.hero h1{font-weight:600;font-size:clamp(2.4rem,6.4vw,5.6rem);line-height:1.02;letter-spacing:-.045em;max-width:16ch;text-wrap:balance}
+.hero h1 em.s{font-size:1.08em}
+.hero p.sub{max-width:46ch;margin:1.6rem auto 0;color:var(--muted);font-size:clamp(.98rem,1.3vw,1.1rem)}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.95rem 1.5rem;border-radius:99px;font:600 .95rem var(--sans);text-decoration:none;border:1px solid var(--text);cursor:pointer;transition:transform .3s,background .3s,color .3s}
+.btn.w{background:var(--text);color:var(--inv)}.btn.g{background:none;color:var(--text);border-color:var(--line)}
+.btn:hover{transform:translateY(-2px)}.btn.g:hover{border-color:var(--text)}
+.status{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .9rem;border-radius:99px;border:1px solid var(--line);font-size:.82rem;color:var(--muted);margin-bottom:1.8rem}
+.status i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.strip{margin-top:4.5rem;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.strip .tr{display:flex;gap:14px;width:max-content;animation:slide 60s linear infinite}
+.strip:hover .tr{animation-play-state:paused}
+.strip img{height:clamp(150px,20vw,230px);width:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+.strip img:nth-child(3n){aspect-ratio:16/10}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<section class="hero" id="accueil" data-sec>
+  <span class="status rv"><i></i>Disponible pour de nouveaux projets · Dakar</span>
+  <h1 class="words" data-words>Communication, design et vidéo, réunis sous <em class="s">une même voix.</em></h1>
+  <p class="sub rv">Je transforme les objectifs d'une organisation en histoires, visuels et vidéos qui donnent envie d'agir, du terrain jusqu'aux réseaux.</p>
+  <div class="cta-row rv">
+    <a class="btn w" href="#contact">Discutons de votre projet</a>
+    <a class="btn g" href="#projets">Voir mes réalisations</a>
   </div>
-
-  <ol class="timeline reveal" aria-label="Expériences" style="margin-top:4rem">
-    <li><span class="when">Depuis avril 2026</span><div><h3>Agent marketing et communication · <span>Nébéday</span></h3><p>Réseaux sociaux, stratégie et calendriers éditoriaux, visuels, tournages photo et vidéo sur le terrain (mangroves, foyers améliorés, femmes et communautés), montage et reporting.</p></div></li>
-    <li><span class="when">Depuis avril 2026</span><div><h3>Agent marketing et communication · <span>Maam Nature</span></h3><p>Visuels produits, campagnes saisonnières, reels, retouche photo et supports pour la boutique des femmes du Saloum.</p></div></li>
-    <li><span class="when">2026</span><div><h3>Créateur et gestionnaire de chaînes YouTube · <span>Le Dernier Sifflet</span></h3><p>Documentaires et actualité football : sujets, scripts, voix off, montage, miniatures et suivi des statistiques.</p></div></li>
-    <li><span class="when">Fév. – avr. 2026</span><div><h3>Stagiaire assistant marketeur digital · <span>PCG Africa Sénégal</span></h3><p>Campagnes Google Ads : mots-clés, annonces, visuels, suivi du CTR, du CPC et des conversions.</p></div></li>
-    <li><span class="when">Depuis oct. 2025</span><div><h3>Développeur WordPress · <span>Sunucôte</span></h3><p>Sites vitrines, blogs et boutiques WooCommerce, intégration de maquettes Figma, maintenance.</p></div></li>
-    <li><span class="when">Mars – août 2025</span><div><h3>Missions de formation · <span>Orange Digital Center</span></h3><p>Scrum master, graphiste, community manager et vidéaste : identités visuelles, spot publicitaire, court-métrage.</p></div></li>
-  </ol>
+  <div class="strip rv" aria-hidden="true"><div class="tr" id="strip"></div></div>
 </section>
 
-<section class="block" id="visuels" data-section>
-  <p class="kicker reveal">Création graphique</p>
-  <h2 class="grad-text reveal">MES VISUELS</h2>
-  <p class="lead reveal" style="margin-bottom:2rem">Affiches, visuels produits, campagnes et posts pour les réseaux sociaux de <b>Maam Nature</b> et <b>Nébéday</b>.</p>
-  <div class="filters reveal" role="group" aria-label="Filtrer les visuels" id="vfilters"></div>
-  <div class="gallery" id="gallery"></div>
+<!-- ================= SECTIONS COMMUNES ================= -->
+<style>
+section.sec{padding:clamp(80px,11vw,140px) 0 0}
+.lbl{font-size:.82rem;letter-spacing:.08em;color:var(--muted);margin-bottom:1rem}
+.lbl b{color:var(--text);font-weight:600}
+h2.t{font-weight:600;font-size:clamp(2.1rem,5vw,4rem);line-height:1.02;letter-spacing:-.04em;max-width:18ch;text-wrap:balance}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.5rem;margin-bottom:2.2rem}
+.head p{max-width:44ch;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.8rem}
+.filters button{padding:.5rem 1rem;border-radius:99px;border:1px solid var(--line);background:none;color:var(--text);font:500 .88rem var(--sans);cursor:pointer;transition:.3s}
+.filters button small{opacity:.5;margin-left:.3rem}
+.filters button[aria-pressed=true]{background:var(--text);color:var(--inv);border-color:var(--text)}
+.more{display:flex;justify-content:center;margin-top:2rem}
+</style>
+
+<!-- 01 / PROJETS : VISUELS -->
+<style>
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{display:block;text-decoration:none;cursor:pointer}
+.card .im{border-radius:22px;overflow:hidden;background:var(--bg2);aspect-ratio:4/3;border:1px solid var(--line)}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.card:hover .im img{transform:scale(1.05)}
+.card.wide{grid-column:1/-1}.card.wide .im{aspect-ratio:21/9}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem .2rem 0}
+.card h3{font-size:clamp(1.05rem,1.6vw,1.35rem);font-weight:600;letter-spacing:-.01em;text-transform:uppercase}
+.card small{color:var(--muted);font-size:.85rem}
+.arrow{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.35s}
+.card:hover .arrow{background:var(--text);color:var(--inv);transform:rotate(-45deg)}
+.card.hide{display:none}
+@media (max-width:700px){.cards{grid-template-columns:1fr;gap:28px}.card.wide .im{aspect-ratio:4/3}}
+</style>
+<section class="sec" id="projets" data-sec>
+  <div class="wrap">
+    <p class="lbl rv"><b>01</b> / VISUELS</p>
+    <div class="head"><h2 class="t words" data-words>Des idées qui <em class="s">prennent forme.</em></h2><p class="rv">Affiches, visuels produits, campagnes et posts pour <b>Maam Nature</b> et <b>Nébéday</b>.</p></div>
+    <div class="filters rv" id="vf" role="group" aria-label="Filtrer les visuels"></div>
+    <div class="cards" id="vcards"></div>
+    <div class="more"><button class="btn g" id="vmore" type="button">Voir plus de visuels</button></div>
+  </div>
 </section>
 
-<section class="block" id="photos" data-section>
-  <p class="kicker reveal">Photographie de terrain</p>
-  <h2 class="grad-text reveal">MES PHOTOS</h2>
-  <p class="lead reveal" style="margin-bottom:2rem">Mangroves, reboisement, femmes et communautés, événements : des photos prises sur le terrain et publiées sur Instagram.</p>
-  <div class="photos" id="pgrid"></div>
+<!-- 02 / PHOTOS -->
+<style>
+.ph{columns:4 220px;column-gap:12px}
+.ph figure{break-inside:avoid;margin-bottom:12px;border-radius:16px;overflow:hidden;cursor:zoom-in;position:relative;border:1px solid var(--line)}
+.ph img{width:100%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.ph figure:hover img{transform:scale(1.06)}
+.ph figcaption{position:absolute;inset:auto 0 0 0;padding:1.6rem .8rem .6rem;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:.78rem;opacity:0;transition:.3s}
+.ph figure:hover figcaption{opacity:1}
+@media (max-width:600px){.ph{columns:2;column-gap:8px}.ph figure{margin-bottom:8px}}
+@media (hover:none){.ph figcaption{opacity:1}}
+</style>
+<section class="sec" id="photos" data-sec>
+  <div class="wrap">
+    <p class="lbl rv"><b>02</b> / PHOTOS</p>
+    <div class="head"><h2 class="t words" data-words>Le terrain, <em class="s">vu de près.</em></h2><p class="rv">Mangroves, reboisement, femmes et communautés : des photos prises sur le terrain au Sénégal.</p></div>
+    <div class="ph" id="pgrid"></div>
+  </div>
 </section>
 
-<section class="block" id="videos" data-section>
-  <p class="kicker reveal">Tournage, montage & motion</p>
-  <h2 class="grad-text reveal">MES VIDÉOS</h2>
-  <p class="lead reveal" style="margin-bottom:2rem">Portraits, reportages, vidéos promotionnelles et habillages animés, tournés et montés pour Nébéday et Maam Nature.</p>
-  <div class="videos" id="vgrid"></div>
-  <h3 class="sub reveal">Reels publiés sur Instagram <small id="reelcount"></small></h3>
-  <div class="reels" id="rgrid"></div>
-  <div class="more-wrap"><button class="btn ghost" id="rmore" type="button">Voir plus de reels</button></div>
+<!-- 03 / VIDÉOS -->
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.vid{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.vid video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;display:block}
+.vid div{padding:.8rem .9rem}.vid b{display:block;font-weight:600;font-size:.95rem}.vid small{color:var(--muted);font-size:.82rem}
+.sub2{display:flex;align-items:baseline;gap:.7rem;margin:3.2rem 0 1.2rem;font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:600;letter-spacing:-.02em}
+.sub2 small{font-size:.9rem;font-weight:400;color:var(--muted)}
+.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.reels a{position:relative;display:block;aspect-ratio:9/14;border-radius:14px;overflow:hidden;border:1px solid var(--line);text-decoration:none}
+.reels img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.reels a:hover img{transform:scale(1.06)}
+.reels .pl{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.4);transition:.3s}
+.reels a:hover .pl{background:#fff;color:#000}
+.reels .cp{position:absolute;inset:auto 0 0 0;padding:1.8rem .6rem .55rem;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:.74rem;line-height:1.3}
+.reels .cp small{display:block;opacity:.7}
+@media (max-width:600px){.reels{grid-template-columns:repeat(2,1fr)}.vids{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section class="sec" id="videos" data-sec>
+  <div class="wrap">
+    <p class="lbl rv"><b>03</b> / VIDÉOS</p>
+    <div class="head"><h2 class="t words" data-words>Des histoires <em class="s">en mouvement.</em></h2><p class="rv">Portraits, reportages, vidéos promotionnelles et habillages animés, tournés et montés pour Nébéday et Maam Nature.</p></div>
+    <div class="vids" id="vgrid"></div>
+    <h3 class="sub2 rv">Reels publiés sur Instagram <small id="rcount"></small></h3>
+    <div class="reels" id="rgrid"></div>
+    <div class="more"><button class="btn g" id="rmore" type="button">Voir plus de reels</button></div>
+  </div>
 </section>
 
-<section class="block" id="youtube" data-section>
-  <p class="kicker reveal">Chaînes YouTube</p>
-  <h2 class="grad-text reveal">JE GÈRE DES CHAÎNES YOUTUBE</h2>
-  <div class="yt-head reveal">
+<!-- 04 / YOUTUBE -->
+<style>
+.ytbox{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:start;margin-bottom:2rem}
+.chan{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.3rem;border-radius:20px;border:1px solid var(--line);background:var(--card);text-decoration:none;transition:.3s;margin-top:1.4rem;width:fit-content;max-width:100%}
+.chan:hover{border-color:var(--text);transform:translateY(-3px)}
+.chan .yl{width:50px;height:36px;border-radius:10px;background:#ff1f1f;color:#fff;display:grid;place-items:center;flex:none}
+.chan b{display:block}.chan small{color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.tags span{padding:.45rem .9rem;border-radius:99px;border:1px solid var(--line);font-size:.86rem}
+.yt{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.yt a{display:block;text-decoration:none}
+.yt .im{border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9}
+.yt img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.yt a:hover img{transform:scale(1.05)}
+.yt span{display:block;padding:.7rem .2rem 0;font-size:.9rem;line-height:1.35}
+@media (max-width:800px){.ytbox{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="youtube" data-sec>
+  <div class="wrap">
+    <p class="lbl rv"><b>04</b> / YOUTUBE</p>
+    <div class="ytbox">
+      <div>
+        <h2 class="t words" data-words>Je gère des <em class="s">chaînes YouTube.</em></h2>
+        <p class="rv" style="color:var(--muted);margin-top:1.2rem;max-width:52ch">De l'idée au clic : sujets, recherche, scripts, voix off, montage, miniatures, titres et suivi des statistiques dans YouTube Studio.</p>
+        <a class="chan rv" href="https://www.youtube.com/@lederniersifflet-u2b" target="_blank" rel="noopener"><span class="yl" aria-hidden="true">▶</span><span><b>Le Dernier Sifflet</b><small>Football · documentaires et actualité · 67 vidéos · 189 abonnés</small></span></a>
+      </div>
+      <div class="tags rv" style="padding-top:.6rem"><span>Scripts & voix off</span><span>Montage CapCut / Premiere</span><span>Miniatures</span><span>Titres & SEO</span><span>YouTube Studio</span></div>
+    </div>
+    <div class="yt" id="ytgrid"></div>
+  </div>
+</section>
+
+<!-- 05 / MON UNIVERS -->
+<style>
+.about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.badge-w{position:relative;display:flex;justify-content:center;padding-top:70px;perspective:900px}
+.lanyard{position:absolute;top:-40px;left:50%;width:14px;height:110px;margin-left:-7px;background:linear-gradient(90deg,#111,#2b2b2b,#111);border-radius:3px}
+.clip{position:absolute;top:60px;left:50%;width:44px;height:30px;margin-left:-22px;border-radius:8px;background:linear-gradient(#3a3a3a,#141414);box-shadow:0 4px 10px rgba(0,0,0,.4);z-index:2}
+.badge{position:relative;width:min(320px,80vw);padding:18px 18px 20px;border-radius:22px;background:#f4f4f2;color:#0b0b0b;box-shadow:0 30px 60px rgba(0,0,0,.35);transform-origin:50% -60px;animation:swing 6s ease-in-out infinite;transition:transform .2s}
+@keyframes swing{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.badge .hole{width:56px;height:8px;border-radius:99px;background:#d6d6d2;margin:0 auto 14px}
+.badge b{display:block;font-size:1.05rem}.badge small{color:#666}
+.badge .ph2{margin-top:12px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#e3e3df,#cfcfca);aspect-ratio:4/5}
+.badge .ph2 img{width:100%;height:100%;object-fit:cover;object-position:50% 4%}
+.badge .foot{display:flex;justify-content:space-between;margin-top:12px;font-size:.78rem;color:#666}
+.about h2{margin-bottom:1.4rem}
+.about p.x{color:var(--muted);margin-bottom:1.1rem;max-width:62ch}
+.about p.x b{color:var(--text);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:2rem;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--line)}
+.facts div{background:var(--bg);padding:1.1rem 1.2rem}
+.facts b{display:block;font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.04em}
+.facts small{color:var(--muted);font-size:.82rem}
+.xp{list-style:none;margin-top:2.6rem;border-top:1px solid var(--line)}
+.xp li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.xp .w{color:var(--muted);font-size:.86rem}.xp h4{font-weight:600;font-size:1rem}.xp h4 span{color:var(--muted);font-weight:400}.xp p{color:var(--muted);font-size:.9rem;margin-top:.15rem}
+@media (max-width:860px){.about{grid-template-columns:1fr}.xp li{grid-template-columns:1fr;gap:.2rem}.facts{grid-template-columns:1fr 1fr 1fr}}
+</style>
+<section class="sec" id="apropos" data-sec>
+  <div class="wrap about">
+    <div class="badge-w rv"><span class="lanyard"></span><span class="clip"></span>
+      <div class="badge" id="badge"><div class="hole"></div><b>Georges Michel Ngor Ndene</b><small>Communication digitale · Design · Vidéo</small>
+        <div class="ph2"><img src="photo.webp" alt="Portrait de Georges Michel Ngor Ndene"></div>
+        <div class="foot"><span>Dakar · 2026</span><span>Référent Digital</span></div></div>
+    </div>
     <div>
-      <p class="lead">Je crée et gère des chaînes YouTube de A à Z : idées de sujets, recherche, écriture des scripts, voix off, montage, <b>miniatures</b> et analyse des statistiques dans YouTube Studio.</p>
-      <div class="yt-chan">
-        <a class="chan" href="https://www.youtube.com/@lederniersifflet-u2b" target="_blank" rel="noopener"><span class="yt-logo" aria-hidden="true">▶</span><span><b>Le Dernier Sifflet</b><small>Football · documentaires et actualité · 67 vidéos · 189 abonnés</small></span></a>
+      <p class="lbl rv"><b>05</b> / MON UNIVERS</p>
+      <h2 class="t words" data-words>Communiquer, c'est <em class="s">d'abord comprendre.</em></h2>
+      <p class="x rv">Je suis <b>Georges Michel Ngor Ndene</b>, chargé de marketing et de communication digitale à Dakar, diplômé en communication digitale et certifié <b>Référent Digital</b> à Sonatel Academy.</p>
+      <p class="x rv">Mon travail va du bureau au terrain : je construis des calendriers éditoriaux et je rédige, mais je pars aussi filmer les plantations de mangroves, photographier les femmes et les communautés, puis je monte les vidéos qui racontent ces actions. Je gère aussi des chaînes YouTube, de l'écriture du script jusqu'à la miniature.</p>
+      <p class="x rv">J'utilise l'IA au quotidien (Claude, Gemini, Antigravity, HeyGen…) pour aller plus vite sur les idées, les textes et les visuels, et garder mon énergie pour ce qui compte.</p>
+      <div class="facts rv"><div><b data-count="122">0</b><small>publications Instagram en 8 mois</small></div><div><b data-count="67">0</b><small>vidéos YouTube publiées</small></div><div><b data-count="6">0</b><small>expériences professionnelles</small></div></div>
+      <ol class="xp rv" aria-label="Expériences">
+        <li><span class="w">Depuis avr. 2026</span><div><h4>Agent marketing & communication · <span>Nébéday</span></h4><p>Réseaux sociaux, stratégie, visuels, photo et vidéo de terrain, montage et reporting.</p></div></li>
+        <li><span class="w">Depuis avr. 2026</span><div><h4>Agent marketing & communication · <span>Maam Nature</span></h4><p>Visuels produits, campagnes saisonnières, reels et supports de la boutique.</p></div></li>
+        <li><span class="w">2026</span><div><h4>Créateur de chaînes YouTube · <span>Le Dernier Sifflet</span></h4><p>Scripts, voix off, montage, miniatures et statistiques.</p></div></li>
+        <li><span class="w">Fév. – avr. 2026</span><div><h4>Assistant marketeur digital · <span>PCG Africa Sénégal</span></h4><p>Campagnes Google Ads et suivi des performances.</p></div></li>
+        <li><span class="w">Depuis oct. 2025</span><div><h4>Développeur WordPress · <span>Sunucôte</span></h4><p>Sites vitrines, blogs et boutiques WooCommerce.</p></div></li>
+        <li><span class="w">Mars – août 2025</span><div><h4>Missions de formation · <span>Orange Digital Center</span></h4><p>Graphisme, community management, vidéo et gestion de projet.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 06 / EXPERTISES + 07 / APPROCHE -->
+<style>
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.grid3>div{background:var(--bg);padding:clamp(1.4rem,2.5vw,2.2rem);transition:background .4s}
+.grid3>div:hover{background:var(--bg2)}
+.grid3 .n{font-size:.82rem;color:var(--muted)}
+.grid3 h3{font-size:clamp(1.15rem,1.8vw,1.45rem);font-weight:600;letter-spacing:-.02em;margin:1.6rem 0 .5rem}
+.grid3 p{color:var(--muted);font-size:.93rem}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.steps>div{padding:1.4rem;border-radius:20px;border:1px solid var(--line);background:var(--card)}
+.steps .n{font-family:var(--serif);font-style:italic;font-size:2.4rem;line-height:1;color:var(--muted)}
+.steps h3{font-size:1.15rem;font-weight:600;margin:1.2rem 0 .3rem}.steps p{color:var(--muted);font-size:.9rem}
+@media (max-width:900px){.grid3{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid3,.steps{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="expertises" data-sec>
+  <div class="wrap">
+    <p class="lbl rv"><b>06</b> / MES COMPÉTENCES</p>
+    <div class="head"><h2 class="t words" data-words>Imaginer, produire, <em class="s">faire grandir.</em></h2></div>
+    <div class="grid3 rv">
+      <div><span class="n">01</span><h3>Stratégie & community management</h3><p>Calendriers éditoriaux, rédaction, animation des réseaux et analyse des performances.</p></div>
+      <div><span class="n">02</span><h3>Création graphique</h3><p>Visuels réseaux sociaux, affiches, visuels produits, identité et déclinaisons.</p></div>
+      <div><span class="n">03</span><h3>Photo & vidéo de terrain</h3><p>Reportages, portraits, captation et storytelling au plus près des communautés.</p></div>
+      <div><span class="n">04</span><h3>Montage & motion design</h3><p>Reels, vidéos institutionnelles, habillages animés et sous-titres.</p></div>
+      <div><span class="n">05</span><h3>Chaînes YouTube</h3><p>Scripts, voix off, montage, miniatures, titres, SEO et suivi YouTube Studio.</p></div>
+      <div><span class="n">06</span><h3>Web & outils IA</h3><p>Sites WordPress, Google Ads et outils d'IA pour produire plus vite et mieux.</p></div>
+    </div>
+    <p class="lbl rv" style="margin-top:clamp(70px,9vw,110px)"><b>07</b> / MON APPROCHE</p>
+    <div class="head"><h2 class="t words" data-words>Chaque création commence <em class="s">par une intention.</em></h2></div>
+    <div class="steps rv">
+      <div><span class="n">01</span><h3>Comprendre</h3><p>L'objectif, le public et le contexte de l'organisation.</p></div>
+      <div><span class="n">02</span><h3>Imaginer</h3><p>Les histoires à raconter, les formats et l'univers visuel.</p></div>
+      <div><span class="n">03</span><h3>Produire</h3><p>Textes, visuels, photo, tournage et montage.</p></div>
+      <div><span class="n">04</span><h3>Mesurer</h3><p>Analyser les résultats et ajuster les prochaines actions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 / OUTILS -->
+<style>
+.tools{overflow:hidden;margin-top:2rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.tools .tr{display:flex;gap:12px;width:max-content;animation:slide 45s linear infinite}
+.tools .tr.rev{animation-direction:reverse;margin-top:12px}
+.tool{display:flex;align-items:center;gap:.8rem;padding:.75rem 1.1rem .75rem .75rem;border-radius:16px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.tool i{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.9rem;background:var(--text);color:var(--inv)}
+.tool b{display:block;font-weight:600;font-size:.95rem}.tool small{color:var(--muted);font-size:.78rem}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:3rem}
+.big3>div{padding:1.6rem;border-radius:22px;border:1px solid var(--line)}
+.big3 b{display:block;font-size:clamp(2.6rem,6vw,4.6rem);font-weight:600;letter-spacing:-.05em;line-height:1}
+.big3 small{color:var(--muted)}
+@media (max-width:600px){.big3{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="outils" data-sec>
+  <div class="wrap">
+    <p class="lbl rv"><b>08</b> / MON ENVIRONNEMENT</p>
+    <div class="head"><h2 class="t words" data-words>Des outils <em class="s">au service des idées.</em></h2></div>
+  </div>
+  <div class="tools rv"><div class="tr" id="t1"></div><div class="tr rev" id="t2"></div></div>
+  <div class="wrap big3 rv">
+    <div><b>+<span data-count="122">0</span></b><small>publications gérées en 8 mois</small></div>
+    <div><b>+<span data-count="55">0</span></b><small>reels montés et publiés</small></div>
+    <div><b>+<span data-count="30">0</span></b><small>miniatures YouTube créées</small></div>
+  </div>
+</section>
+
+<!-- CTA + 09 / CONTACT -->
+<style>
+.cta{text-align:center;padding:clamp(90px,12vw,160px) 0}
+.cta h2{margin:0 auto;font-size:clamp(2.4rem,6vw,5rem);max-width:15ch}
+.cta .btn{margin-top:2rem}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(2rem,4vw,4rem);align-items:start}
+form{display:grid;gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:6px;font-size:.84rem;color:var(--muted)}
+input,select,textarea{font:16px var(--sans);color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;width:100%}
+select option{color:#111}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--text)}
+.note{font-size:.82rem;color:var(--muted)}
+.info>div{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.info small{display:block;color:var(--muted);font-size:.8rem}
+.info a,.info span{font-weight:500;text-decoration:none;overflow-wrap:anywhere}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc84;margin-right:.4rem}
+details{border-bottom:1px solid var(--line);padding:1rem 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.3rem;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:.6rem;font-size:.93rem}
+.ok{display:none;padding:1rem;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+footer{margin-top:clamp(80px,10vw,120px);padding:2rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+.totop{position:fixed;right:1.1rem;bottom:1.1rem;z-index:50;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(var(--bgrgb),.8);color:var(--text);backdrop-filter:blur(10px);cursor:pointer;opacity:0;pointer-events:none;transition:.3s}
+.totop.on{opacity:1;pointer-events:auto}
+.bgtoast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,20px);padding:.6rem 1.1rem;border-radius:99px;background:var(--text);color:var(--inv);font-size:.88rem;font-weight:500;opacity:0;pointer-events:none;transition:.35s;z-index:80}
+.bgtoast.on{opacity:1;transform:translate(-50%,0)}
+.lb{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.92);display:none;place-items:center;padding:2rem}
+.lb.open{display:grid}
+.lb img{max-height:80vh;max-width:min(92vw,1100px);border-radius:14px;margin:0 auto}
+.lb p{color:#ddd;text-align:center;margin-top:1rem;font-size:.92rem}.lb p a{color:#fff}
+.lbb{position:absolute;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;cursor:pointer}
+.lbx{top:1rem;right:1rem}.lbp{left:1rem;top:50%}.lbn{right:1rem;top:50%}
+</style>
+<section class="wrap cta" data-sec>
+  <h2 class="t words" data-words>Et si nous créions quelque chose de <em class="s">remarquable ?</em></h2>
+  <a class="btn w rv" href="#contact">Démarrons une conversation →</a>
+</section>
+
+<section class="sec" id="contact" data-sec style="padding-top:0">
+  <div class="wrap">
+    <p class="lbl rv"><b>09</b> / CONTACT</p>
+    <div class="head"><h2 class="t words" data-words>Donnons vie <em class="s">à vos idées.</em></h2></div>
+    <div class="contact">
+      <form id="form" class="rv" novalidate>
+        <div class="row2"><label>Nom complet<input name="nom" required autocomplete="name"></label><label>Adresse email<input name="email" type="email" required autocomplete="email"></label></div>
+        <div class="row2"><label>Entreprise ou organisation<input name="org" autocomplete="organization"></label><label>Téléphone (facultatif)<input name="tel" type="tel" autocomplete="tel"></label></div>
+        <div class="row2"><label>Type de projet<select name="type"><option>Réseaux sociaux</option><option>Création graphique</option><option>Photo / vidéo</option><option>Chaîne YouTube</option><option>Offre d'emploi ou de stage</option><option>Autre</option></select></label><label>Délai souhaité<select name="delai"><option>Dès que possible</option><option>Dans le mois</option><option>Dans 2 à 3 mois</option><option>À définir</option></select></label></div>
+        <label>Description du besoin<textarea name="msg" required></textarea></label>
+        <p class="note">Le bouton ouvre votre messagerie avec le message prêt à envoyer.</p>
+        <div><button class="btn w" type="submit">Envoyer mon message</button></div>
+        <div class="ok" id="ok"></div>
+      </form>
+      <div class="rv">
+        <div class="info">
+          <div><small>Email</small><a href="mailto:ndenegeorgesmichelngor@gmail.com">ndenegeorgesmichelngor@gmail.com</a></div>
+          <div><small>WhatsApp</small><a href="https://wa.me/221783152466" target="_blank" rel="noopener">+221 78 315 24 66</a></div>
+          <div><small>Réseaux</small><a href="https://www.behance.net/georgesndene" target="_blank" rel="noopener">Behance</a> · <a href="https://www.youtube.com/@lederniersifflet-u2b" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/nebeday/" target="_blank" rel="noopener">@nebeday</a> · <a href="https://www.instagram.com/maam_nature/" target="_blank" rel="noopener">@maam_nature</a></div>
+          <div><small>Disponibilité</small><span><i class="dot"></i>Ouvert aux nouvelles collaborations</span></div>
+        </div>
+        <details><summary>Quels types de projets acceptez-vous ?</summary><p>Réseaux sociaux, visuels, photo et vidéo, montage, chaînes YouTube et sites WordPress. Décrivez votre besoin, nous trouverons le bon format.</p></details>
+        <details><summary>Comment se déroule une collaboration ?</summary><p>Quatre étapes : comprendre, imaginer, produire, mesurer. Chaque étape est validée avec vous avant la suivante.</p></details>
+        <details><summary>Travaillez-vous à distance ?</summary><p>Oui. Je suis basé à Dakar et je me déplace sur le terrain au Sénégal pour les tournages et reportages.</p></details>
       </div>
     </div>
-    <ul class="yt-skills"><li>Scripts & voix off</li><li>Montage CapCut / Premiere</li><li>Miniatures qui donnent envie de cliquer</li><li>Titres & SEO YouTube</li><li>Analyse YouTube Studio</li></ul>
-  </div>
-  <h3 class="sub reveal">Mes miniatures <small>30 dernières vidéos</small></h3>
-  <div class="ytgrid" id="ytgrid"></div>
-</section>
-
-<section class="block" id="pourquoi" data-section>
-  <p class="kicker reveal">Mes atouts</p>
-  <h2 class="grad-text reveal">POURQUOI MOI ?</h2>
-  <div class="why">
-    <div class="glass reveal"><div class="num grad-text">01</div><h3>Du terrain aux réseaux</h3><p>Je filme, je photographie, je monte et je publie : une seule personne pour toute la chaîne, sans perte d'histoire en route.</p></div>
-    <div class="glass reveal"><div class="num grad-text">02</div><h3>Régularité prouvée</h3><p>Plus de 120 publications en 8 mois sur deux comptes, avec un calendrier éditorial tenu semaine après semaine.</p></div>
-    <div class="glass reveal"><div class="num grad-text">03</div><h3>Des visuels qui vendent</h3><p>Produits, coffrets, campagnes de fêtes : des créations pensées pour donner envie et faire passer à l'action.</p></div>
-    <div class="glass reveal"><div class="num grad-text">04</div><h3>Boosté par l'IA</h3><p>Claude, Gemini, Antigravity, HeyGen… L'IA me fait gagner du temps sur l'idée, le texte et le visuel, pour garder l'énergie sur ce qui compte.</p></div>
-    <div class="glass reveal"><div class="num grad-text">05</div><h3>Mesure et ajustement</h3><p>Je suis les indicateurs (portée, engagement, CTR) et j'ajuste les prochaines actions en fonction des résultats.</p></div>
-  </div>
-  <div class="ai reveal">
-    <div class="ai-head"><p class="kicker">Intelligence artificielle</p><h3 class="grad-text">Je travaille avec l'IA</h3><p>J'utilise les outils d'IA au quotidien pour produire plus vite et mieux : idées, textes, visuels, détourages, sous-titres, vidéos et même ce portfolio, construit avec Claude et Google Antigravity.</p></div>
-    <ul class="ai-grid"><li><b>Claude</b><small>Rédaction, stratégie, design et code</small></li><li><b>Google Antigravity</b><small>Développement de sites avec agent IA</small></li><li><b>Gemini</b><small>Recherche et création de contenus</small></li><li><b>Cursor</b><small>Code assisté par IA</small></li><li><b>Codex · Copilot</b><small>Assistants de programmation</small></li><li><b>HeyGen</b><small>Avatars et vidéos IA</small></li><li><b>Kombai</b><small>Maquettes Figma vers code</small></li><li><b>CapCut IA</b><small>Sous-titres et montage automatiques</small></li><li><b>Canva Magic Studio</b><small>Visuels et déclinaisons rapides</small></li><li><b>Rembg</b><small>Détourage automatique de photos</small></li></ul>
-  </div>
-  <div class="tools reveal">
-    <span>Photoshop</span><span>Illustrator</span><span>Premiere Pro</span><span>CapCut</span><span>Canva</span><span>Figma</span><span>Meta Business Suite</span><span>Google Ads</span><span>Google Analytics</span><span>WordPress</span>
   </div>
 </section>
 
-<section class="block" id="formation" data-section>
-  <p class="kicker reveal">Formation</p>
-  <h2 class="grad-text reveal">PARCOURS</h2>
-  <div class="edu">
-    <article class="reveal"><span class="when">2024 · UNCHK, Dakar</span><h3>Licence en Communication Digitale</h3><p>Stratégie digitale, community management, publicité en ligne, création de contenus, bases du SEO.</p></article>
-    <article class="reveal"><span class="when">Sonatel Academy · Orange Digital Center</span><h3>Certification Référent Digital</h3><p>Marketing social, design graphique, production audiovisuelle, gestion de projet.</p></article>
-    <article class="reveal"><span class="when">GoMyCode · 6 mois</span><h3>Full Stack Web Developer</h3><p>Bases du développement web front-end et back-end.</p></article>
-  </div>
-</section>
+<footer><div class="wrap"><span>© <span id="year"></span> Georges Michel Ngor Ndene</span><span>Communication digitale · Design · Vidéo · Dakar</span></div></footer>
 
-<section class="block cta" id="contact" data-section>
-  <p class="kicker reveal">Un projet, un poste, une collaboration ?</p>
-  <h2 class="grad-text reveal">TRAVAILLONS<br>ENSEMBLE</h2>
-  <div class="contact-line reveal">
-    <a class="btn magnetic" href="mailto:ndenegeorgesmichelngor@gmail.com">ndenegeorgesmichelngor@gmail.com →</a>
-    <a class="btn ghost magnetic" href="tel:+221783152466">+221 78 315 24 66</a>
-  </div>
-  <div class="socials reveal">
-    <a href="https://www.behance.net/georgesndene" target="_blank" rel="noopener">Behance</a>
-    <a href="https://www.instagram.com/nebeday/" target="_blank" rel="noopener">@nebeday</a>
-    <a href="https://www.instagram.com/maam_nature/" target="_blank" rel="noopener">@maam_nature</a>
-    <a href="https://wa.me/221783152466" target="_blank" rel="noopener">WhatsApp</a>
-  </div>
-</section>
-</main>
-
-<footer>© <span id="year"></span> Georges Michel Ngor Ndene · Communication digitale & design · Dakar</footer>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu">
-  <button class="lb-btn lb-close" aria-label="Fermer">×</button>
-  <button class="lb-btn lb-prev" aria-label="Précédent">‹</button>
-  <button class="lb-btn lb-next" aria-label="Suivant">›</button>
+<button class="totop" id="totop" type="button" aria-label="Revenir en haut">↑</button>
+<div class="bgtoast" id="bgtoast" role="status"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Aperçu">
+  <button class="lbb lbx" aria-label="Fermer">×</button><button class="lbb lbp" aria-label="Précédent">‹</button><button class="lbb lbn" aria-label="Suivant">›</button>
   <div><img alt=""><p></p></div>
 </div>
 
 <script>
-/* ===== DONNÉES ===== */
+{
 const DESIGNS=[
  {f:'designs/maam-noel-02.jpg',t:'Coffrets de Noël',c:'Maam Nature',k:'maam'},
  {f:'designs/maam-noel-01.jpg',t:'Merci — Marché de Noël',c:'Maam Nature',k:'maam'},
@@ -500,11 +450,6 @@ const DESIGNS=[
  {f:'designs/reel-ecran-3.jpg',t:'Reel confiture de papaye — écran 3',c:'Maam Nature · motion',k:'motion'},
  {f:'designs/reel-ecran-4.jpg',t:'Reel confiture de papaye — écran 4',c:'Maam Nature · motion',k:'motion'},
 ];
-const PHOTO_IDS=["DguUYxfhJGz", "DgpJSwMiJHg", "DghblV_iJ05", "DfmSPHzFVK3", "DfHQolNlZEq", "DeZTSPXFvYA", "DeY-tq0FoNW", "Dd_K4dMlboA", "DdECMnqFygK", "Dc0gLF3lx66", "DcQkxhuoTy4", "Db7rsPLFqps", "DbK9qWoDCpu", "Dah8PsMjKaL", "DaC-LlLjCnk", "DZmoiimjFlF", "DZezShiFqtL", "DYzE-E_iKSW", "DX_kS-ljEgB", "DXwGlXCDEXn", "DXq9TLbjJYU", "DXWWvFzDBtT", "DXJUCsoljGz", "Dbn5hHCIngb"];
-const VISUAL_IDS=["DgKS1Oxh38e", "DfhICVeFm6b", "De_uZe4DUOH", "DdJft2ADSgI", "Dc_Br97FwNA", "DcbRhFnEeZW", "DcYHhSbDDYo", "Db09amQlnrx", "DZuZDfcjG54", "DZU3cbbF3xa", "DY2tEQqDc_a", "DYoyq3Yl2Ql", "DXyg5yYjGrH", "DXbTO2kFgL-", "DXEbtuFjN7d", "DgZ2YRwm-cn", "Df1tuP0COIV", "DewbA0clg9z", "DebmPjgCKEL", "DdlnyCAFoHB", "DdTg7x5lgA1", "DdHI0j9Frv9", "DdBhk22jkR0", "DcvkrNIDhTH", "DcdsX4OjiHR", "Db8tpJMlH8w", "DaVFNycjp7-", "DZxM_9uF0Tb", "DZcdH5HDurk", "DY2tD6oAUFZ", "DYtwxYvlhQW", "DYjdlW5FofW", "DX_sLVYjDO8", "DX6iytdDI57", "DXyh1kcjCvd", "DXwOI9jjMYQ", "DXb-eSKjC7k", "DXWbA9nDOWW", "DXMJOBejIuO"];
-const YT=[["4QgT-w-EEl0", "280 M€ au lieu d'1 milliard : la Ligue 1 se vend ce soir"], ["carRrGhuvw0", "26 adresses, un détenu, Snapchat : l'affaire qui visait Mbappé"], ["9WP2SLOvTUY", "Le dernier match de Messi à la Bombonera ?"], ["wEXm6_eTmL0", "Regragui peut-il vraiment sauver Rennes ?"], ["Dm4b0aWlA0A", "L'interview de Fofana qui choque les fans"], ["6Agj51DKoBE", "Doué : les ligaments croisés, 6 mois sans le héros de Munich ?"], ["4cYMy8yCORs", "Doué sort en larmes sur civière"], ["YmXROeF1pfw", "France - Espagne : le tirage qui fait peur"], ["NxiQvWFjHf4", "Diallo vs Infantino : le début de la fin pour la FIFA ?"], ["iLY1Z7vQa0E", "Pierre Ménès : un an de prison ferme requis"], ["FrrBGvDY76g", "Pierre Ménès jugé à Nanterre"], ["KA1_v-vG5Is", "Séville 82 : la nuit où la France a pleuré"], ["48V0iAybO3o", "Le retour du Special One : Mourinho a réveillé le Real"], ["fXs6o_UMut8", "Qui a vraiment trahi les Bleus ?"], ["GUU3Iqqh77A", "Les 30 plus grands scandales du football français"], ["ZVzlyNe9gxo", "Zidane - Tuchel : qui a raison ?"], ["Q2mH6ye7aqQ", "Lens 1-9 Côme : la pire nuit du foot français"], ["pIecszW8BB0", "Thierry Henry : du sommet à la main"], ["6R6-benzdHs", "Les 15 légendes du football argentin"], ["JXKQt21xQtY", "Mbappé vs Cristiano Ronaldo : qui est le plus fort ?"], ["q1yNZRT6238", "Le site du Ballon d'Or avait sacré Mbappé… et puis Kane"], ["Pqq2QuDrLWc", "Yamal champion du monde mais pas favori du Ballon d'Or ?"], ["ApNc4g4N52c", "De Rosario au sommet du monde : l'histoire de Messi"], ["AS6DKnkmscA", "Messi peut-il gagner un 9e Ballon d'Or à 39 ans ?"], ["pVMYuyrXWU8", "Messi 9e Ballon d'Or à 39 ans : l'Europe a un problème"], ["esFUyCyZ3_M", "Dembélé ou Yamal : qui mérite le Ballon d'Or 2026 ?"], ["5NMlHkeHXZY", "PSG – Barça : 30 ans de guerre"], ["aNSzTojv6KM", "Ballon d'Or 2026 : mon top 10"], ["sLzCdOlkqF0", "PSG – Barça : Dembélé contre Yamal"], ["8ZxQSOGlN_c", "Un 9e Ballon d'Or pour Messi ? Le monde est divisé"]];
-const DCATS=[['all','Tout'],['maam','Maam Nature'],['neb','Nébéday'],['social','Posts Instagram'],['motion','Motion design']];
-// Vidéos : les fichiers manquants (copiés par Antigravity) affichent un emplacement réservé
 const VIDEOS=[
  {f:'videos/nebeday-portrait.mp4',t:'Portrait Nébéday',s:'Montage · format vertical'},
  {f:'videos/ucoopia-nebeday-promo.mp4',t:'Ucoopia × Nébéday',s:'Vidéo promotionnelle étalonnée'},
@@ -513,105 +458,106 @@ const VIDEOS=[
  {f:'videos/nebeday-intro.mp4',t:'Intro animée Nébéday',s:'Habillage vidéo'},
  {f:'videos/nebeday-outro.mp4',t:'Outro animée Nébéday',s:'Habillage vidéo'},
 ];
+const PHOTO_IDS=["DguUYxfhJGz", "DgpJSwMiJHg", "DghblV_iJ05", "DfmSPHzFVK3", "DfHQolNlZEq", "DeZTSPXFvYA", "DeY-tq0FoNW", "Dd_K4dMlboA", "DdECMnqFygK", "Dc0gLF3lx66", "DcQkxhuoTy4", "Db7rsPLFqps", "DbK9qWoDCpu", "Dah8PsMjKaL", "DaC-LlLjCnk", "DZmoiimjFlF", "DZezShiFqtL", "DYzE-E_iKSW", "DX_kS-ljEgB", "DXwGlXCDEXn", "DXq9TLbjJYU", "DXWWvFzDBtT", "DXJUCsoljGz", "Dbn5hHCIngb"];
+const VISUAL_IDS=["DgKS1Oxh38e", "DfhICVeFm6b", "De_uZe4DUOH", "DdJft2ADSgI", "Dc_Br97FwNA", "DcbRhFnEeZW", "DcYHhSbDDYo", "Db09amQlnrx", "DZuZDfcjG54", "DZU3cbbF3xa", "DY2tEQqDc_a", "DYoyq3Yl2Ql", "DXyg5yYjGrH", "DXbTO2kFgL-", "DXEbtuFjN7d", "DgZ2YRwm-cn", "Df1tuP0COIV", "DewbA0clg9z", "DebmPjgCKEL", "DdlnyCAFoHB", "DdTg7x5lgA1", "DdHI0j9Frv9", "DdBhk22jkR0", "DcvkrNIDhTH", "DcdsX4OjiHR", "Db8tpJMlH8w", "DaVFNycjp7-", "DZxM_9uF0Tb", "DZcdH5HDurk", "DY2tD6oAUFZ", "DYtwxYvlhQW", "DYjdlW5FofW", "DX_sLVYjDO8", "DX6iytdDI57", "DXyh1kcjCvd", "DXwOI9jjMYQ", "DXb-eSKjC7k", "DXWbA9nDOWW", "DXMJOBejIuO"];
+const YT=[["4QgT-w-EEl0", "280 M€ au lieu d'1 milliard : la Ligue 1 se vend ce soir"], ["carRrGhuvw0", "26 adresses, un détenu, Snapchat : l'affaire qui visait Mbappé"], ["9WP2SLOvTUY", "Le dernier match de Messi à la Bombonera ?"], ["wEXm6_eTmL0", "Regragui peut-il vraiment sauver Rennes ?"], ["Dm4b0aWlA0A", "L'interview de Fofana qui choque les fans"], ["6Agj51DKoBE", "Doué : les ligaments croisés, 6 mois sans le héros de Munich ?"], ["4cYMy8yCORs", "Doué sort en larmes sur civière"], ["YmXROeF1pfw", "France - Espagne : le tirage qui fait peur"], ["NxiQvWFjHf4", "Diallo vs Infantino : le début de la fin pour la FIFA ?"], ["iLY1Z7vQa0E", "Pierre Ménès : un an de prison ferme requis"], ["FrrBGvDY76g", "Pierre Ménès jugé à Nanterre"], ["KA1_v-vG5Is", "Séville 82 : la nuit où la France a pleuré"], ["48V0iAybO3o", "Le retour du Special One : Mourinho a réveillé le Real"], ["fXs6o_UMut8", "Qui a vraiment trahi les Bleus ?"], ["GUU3Iqqh77A", "Les 30 plus grands scandales du football français"], ["ZVzlyNe9gxo", "Zidane - Tuchel : qui a raison ?"], ["Q2mH6ye7aqQ", "Lens 1-9 Côme : la pire nuit du foot français"], ["pIecszW8BB0", "Thierry Henry : du sommet à la main"], ["6R6-benzdHs", "Les 15 légendes du football argentin"], ["JXKQt21xQtY", "Mbappé vs Cristiano Ronaldo : qui est le plus fort ?"], ["q1yNZRT6238", "Le site du Ballon d'Or avait sacré Mbappé… et puis Kane"], ["Pqq2QuDrLWc", "Yamal champion du monde mais pas favori du Ballon d'Or ?"], ["ApNc4g4N52c", "De Rosario au sommet du monde : l'histoire de Messi"], ["AS6DKnkmscA", "Messi peut-il gagner un 9e Ballon d'Or à 39 ans ?"], ["pVMYuyrXWU8", "Messi 9e Ballon d'Or à 39 ans : l'Europe a un problème"], ["esFUyCyZ3_M", "Dembélé ou Yamal : qui mérite le Ballon d'Or 2026 ?"], ["5NMlHkeHXZY", "PSG – Barça : 30 ans de guerre"], ["aNSzTojv6KM", "Ballon d'Or 2026 : mon top 10"], ["sLzCdOlkqF0", "PSG – Barça : Dembélé contre Yamal"], ["8ZxQSOGlN_c", "Un 9e Ballon d'Or pour Messi ? Le monde est divisé"]];
 const IG={nebeday:[{"c": "DguUYxfhJGz", "t": "Post", "d": "2026-12-09", "l": "", "a": "nebeday"}, {"c": "DgpJSwMiJHg", "t": "Post", "d": "2026-12-07", "l": "", "a": "nebeday"}, {"c": "DghblV_iJ05", "t": "Post", "d": "2026-12-04", "l": "", "a": "nebeday"}, {"c": "DgZweo_hBeU", "t": "Reel", "d": "2026-12-01", "l": "Les femmes et la préservation des aires marines protégées", "a": "nebeday"}, {"c": "DgKS1Oxh38e", "t": "Post", "d": "2026-11-25", "l": "Journée mondiale du Climat", "a": "nebeday"}, {"c": "Df9Y8wAhiw0", "t": "Reel", "d": "2026-11-20", "l": "À Betenty, les filaos freinent l'avancée de la mer", "a": "nebeday"}, {"c": "Df134AEx-n1", "t": "Reel", "d": "2026-11-17", "l": "Les guides de Diorom Boumak, gardiens de l'écomusée", "a": "nebeday"}, {"c": "DfmSPHzFVK3", "t": "Post", "d": "2026-11-11", "l": "", "a": "nebeday"}, {"c": "DfhICVeFm6b", "t": "Post", "d": "2026-11-09", "l": "", "a": "nebeday"}, {"c": "DfW9KLckZr0", "t": "Reel", "d": "2026-11-05", "l": "Fatou protège la mangrove en élevant des huîtres", "a": "nebeday"}, {"c": "DfPyzb_B71G", "t": "Reel", "d": "2026-11-02", "l": "Capsule Humanité partagée", "a": "nebeday"}, {"c": "DfPP1uxgEzS", "t": "Reel", "d": "2026-11-02", "l": "Les femmes de Toubacouta et l'agroécologie", "a": "nebeday"}, {"c": "DfHQolNlZEq", "t": "Post", "d": "2026-10-30", "l": "", "a": "nebeday"}, {"c": "De_uZe4DUOH", "t": "Post", "d": "2026-10-27", "l": "", "a": "nebeday"}, {"c": "Dey9qHUAkqo", "t": "Reel", "d": "2026-10-22", "l": "Mangrove : les enfants à la rescousse", "a": "nebeday"}, {"c": "DejaMMoCLZr", "t": "Reel", "d": "2026-10-16", "l": "Journée internationale des femmes rurales", "a": "nebeday"}, {"c": "DeeCRZ_CHpo", "t": "Reel", "d": "2026-10-14", "l": "Fête des foyers améliorés à Ross-Béthio", "a": "nebeday"}, {"c": "DeZTSPXFvYA", "t": "Post", "d": "2026-10-12", "l": "Les oiseaux migrateurs des mangroves", "a": "nebeday"}, {"c": "DeY-tq0FoNW", "t": "Post", "d": "2026-10-12", "l": "Formation au compostage Bokashi à Sindia", "a": "nebeday"}, {"c": "Dd_K4dMlboA", "t": "Post", "d": "2026-10-02", "l": "", "a": "nebeday"}, {"c": "Dd6WQN4IhM3", "t": "Reel", "d": "2026-09-30", "l": "Nouvelle unité de transformation à Sindia", "a": "nebeday"}, {"c": "DdqlbRHov4G", "t": "Reel", "d": "2026-09-24", "l": "Et si cuisiner autrement préservait la forêt ?", "a": "nebeday"}, {"c": "DdjIsd0j9aL", "t": "Reel", "d": "2026-09-21", "l": "Sensibiliser les enfants aux enjeux de demain", "a": "nebeday"}, {"c": "DdJft2ADSgI", "t": "Post", "d": "2026-09-11", "l": "", "a": "nebeday"}, {"c": "DdECMnqFygK", "t": "Post", "d": "2026-09-09", "l": "", "a": "nebeday"}, {"c": "Dc_Br97FwNA", "t": "Post", "d": "2026-09-07", "l": "", "a": "nebeday"}, {"c": "Dc0gLF3lx66", "t": "Post", "d": "2026-09-03", "l": "", "a": "nebeday"}, {"c": "Dcsx6FEjOLW", "t": "Reel", "d": "2026-08-31", "l": "Renforcer les compétences pour protéger les ressources", "a": "nebeday"}, {"c": "DcbTECygA1F", "t": "Reel", "d": "2026-08-24", "l": "Les bons gestes du foyer amélioré", "a": "nebeday"}, {"c": "DcbRhFnEeZW", "t": "Post", "d": "2026-08-24", "l": "", "a": "nebeday"}, {"c": "DcYHhSbDDYo", "t": "Post", "d": "2026-08-23", "l": "Nebeday Tours, l'écotourisme éthique", "a": "nebeday"}, {"c": "DcQkxhuoTy4", "t": "Post", "d": "2026-08-20", "l": "", "a": "nebeday"}, {"c": "DcDhKKojGdG", "t": "Reel", "d": "2026-08-15", "l": "Des sols vivants sans engrais chimiques", "a": "nebeday"}, {"c": "Db8Xj2dFdBz", "t": "Reel", "d": "2026-08-12", "l": "La paille pour préserver nos forêts", "a": "nebeday"}, {"c": "Db7rsPLFqps", "t": "Post", "d": "2026-08-12", "l": "", "a": "nebeday"}, {"c": "Db2w_zfksyq", "t": "Reel", "d": "2026-08-10", "l": "Faire avec les communautés, pas pour elles", "a": "nebeday"}, {"c": "Db09amQlnrx", "t": "Post", "d": "2026-08-09", "l": "", "a": "nebeday"}, {"c": "Dbp6f7dipFw", "t": "Reel", "d": "2026-08-05", "l": "Rencontre à Keur Dabo, commune de Djilor", "a": "nebeday"}, {"c": "Dbkzdqaj3J2", "t": "Reel", "d": "2026-08-03", "l": "Préserver une Aire Marine Protégée", "a": "nebeday"}, {"c": "Dbc4RrIItDk", "t": "Reel", "d": "2026-07-31", "l": "Défis Nature, le jeu de cartes biodiversité", "a": "nebeday"}, {"c": "DbX2DudE4R2", "t": "Reel", "d": "2026-07-29", "l": "Le compost, alternative aux engrais chimiques", "a": "nebeday"}, {"c": "DbS47boj-PJ", "t": "Reel", "d": "2026-07-27", "l": "Journée mondiale de la mangrove à Toubacouta", "a": "nebeday"}, {"c": "DbK9qWoDCpu", "t": "Post", "d": "2026-07-24", "l": "", "a": "nebeday"}, {"c": "DbF5FswnSff", "t": "Reel", "d": "2026-07-22", "l": "Reboisement à Palmarin", "a": "nebeday"}, {"c": "DbAvlUgju5c", "t": "Reel", "d": "2026-07-20", "l": "Plus d'espace, meilleure production ?", "a": "nebeday"}, {"c": "Dah8PsMjKaL", "t": "Post", "d": "2026-07-08", "l": "", "a": "nebeday"}, {"c": "DaVK9OHEYn6", "t": "Reel", "d": "2026-07-03", "l": "Lancement des Camps Nature", "a": "nebeday"}, {"c": "DaP5wSyjUpK", "t": "Reel", "d": "2026-07-01", "l": "Série éducation environnementale, dernier épisode", "a": "nebeday"}, {"c": "DaK5JUfgRzA", "t": "Reel", "d": "2026-06-29", "l": "Capsule avec le Centre de solidarité internationale", "a": "nebeday"}, {"c": "DaKsvsut07K", "t": "Reel", "d": "2026-06-29", "l": "La pomme de cajou, un trésor méconnu", "a": "nebeday"}, {"c": "DaC-LlLjCnk", "t": "Post", "d": "2026-06-26", "l": "", "a": "nebeday"}, {"c": "DZ-JrzHitbu", "t": "Reel", "d": "2026-06-24", "l": "Faire évoluer les écoles durablement", "a": "nebeday"}, {"c": "DZ4b42aE3h1", "t": "Reel", "d": "2026-06-22", "l": "Sensibilisation et partage de connaissances", "a": "nebeday"}, {"c": "DZuZDfcjG54", "t": "Post", "d": "2026-06-18", "l": "", "a": "nebeday"}, {"c": "DZmoiimjFlF", "t": "Post", "d": "2026-06-15", "l": "", "a": "nebeday"}, {"c": "DZezShiFqtL", "t": "Post", "d": "2026-06-12", "l": "", "a": "nebeday"}, {"c": "DZZvjLsFSIv", "t": "Reel", "d": "2026-06-10", "l": "Restaurer les écosystèmes dégradés", "a": "nebeday"}, {"c": "DZU3cbbF3xa", "t": "Post", "d": "2026-06-08", "l": "Journée mondiale de l'océan", "a": "nebeday"}, {"c": "DZMl9PKD46J", "t": "Reel", "d": "2026-06-05", "l": "1 200 000 arbres pour le climat", "a": "nebeday"}, {"c": "DZCpFWNCDpM", "t": "Reel", "d": "2026-06-01", "l": "Avec la Fondation Sanofi", "a": "nebeday"}, {"c": "DY2tEQqDc_a", "t": "Post", "d": "2026-05-27", "l": "Bonne fête de Tabaski", "a": "nebeday"}, {"c": "DYzE-E_iKSW", "t": "Post", "d": "2026-05-26", "l": "Musée de Diorom Boumak", "a": "nebeday"}, {"c": "DYoyq3Yl2Ql", "t": "Post", "d": "2026-05-22", "l": "Journée mondiale de la biodiversité", "a": "nebeday"}, {"c": "DYjtfMWkhhB", "t": "Reel", "d": "2026-05-20", "l": "Accueil de Deloitte", "a": "nebeday"}, {"c": "DYedMUykdRv", "t": "Reel", "d": "2026-05-18", "l": "Cinq jours de Caravane des femmes", "a": "nebeday"}, {"c": "DYCKrz-lBCg", "t": "Reel", "d": "2026-05-07", "l": "La Caravane des Femmes pour la Mangrove", "a": "nebeday"}, {"c": "DX_kS-ljEgB", "t": "Post", "d": "2026-05-06", "l": "", "a": "nebeday"}, {"c": "DX6uzdPjzsw", "t": "Reel", "d": "2026-05-04", "l": "Team Building Socodevi Sénégal", "a": "nebeday"}, {"c": "DX6gJ7dNeJE", "t": "Reel", "d": "2026-05-04", "l": "Planter un arbre, c'est planter l'espoir", "a": "nebeday"}, {"c": "DXyg5yYjGrH", "t": "Post", "d": "2026-05-01", "l": "Fête du travail", "a": "nebeday"}, {"c": "DXwGlXCDEXn", "t": "Post", "d": "2026-04-30", "l": "", "a": "nebeday"}, {"c": "DXq9TLbjJYU", "t": "Post", "d": "2026-04-28", "l": "", "a": "nebeday"}, {"c": "DXoh4tjDQ84", "t": "Reel", "d": "2026-04-27", "l": "Journée nature à l'école de Thiafoura", "a": "nebeday"}, {"c": "DXgmMtFDVFY", "t": "Reel", "d": "2026-04-24", "l": "Entre Sipo et Diorom Boumak, la force de l'océan", "a": "nebeday"}, {"c": "DXbTO2kFgL-", "t": "Post", "d": "2026-04-22", "l": "Journée de la Terre", "a": "nebeday"}, {"c": "DXWWvFzDBtT", "t": "Post", "d": "2026-04-20", "l": "", "a": "nebeday"}, {"c": "DXJUCsoljGz", "t": "Post", "d": "2026-04-15", "l": "", "a": "nebeday"}, {"c": "DXEbtuFjN7d", "t": "Post", "d": "2026-04-13", "l": "Monday Motivation", "a": "nebeday"}],maam:[{"c": "DgsF990KZmE", "t": "Reel", "d": "2026-12-08", "l": "Des cadeaux de fin d'année qui ont du goût et du sens", "a": "maam_nature"}, {"c": "DgZ2YRwm-cn", "t": "Post", "d": "2026-12-01", "l": "", "a": "maam_nature"}, {"c": "DgKjq1TInUq", "t": "Reel", "d": "2026-11-25", "l": "Retour sur le Dakar Farmers Market", "a": "maam_nature"}, {"c": "Df1tuP0COIV", "t": "Post", "d": "2026-11-17", "l": "", "a": "maam_nature"}, {"c": "DfmTujXjf6c", "t": "Reel", "d": "2026-11-11", "l": "Maam Nature au Dakar Farmers Market", "a": "maam_nature"}, {"c": "DfXSNRfGau9", "t": "Reel", "d": "2026-11-05", "l": "Disponible chez Cocktail du Sénégal", "a": "maam_nature"}, {"c": "De_jxoqAnei", "t": "Reel", "d": "2026-10-27", "l": "La saison du ditakh", "a": "maam_nature"}, {"c": "DewbA0clg9z", "t": "Post", "d": "2026-10-21", "l": "", "a": "maam_nature"}, {"c": "DebmPjgCKEL", "t": "Post", "d": "2026-10-13", "l": "", "a": "maam_nature"}, {"c": "DeOzSX0FA6e", "t": "Reel", "d": "2026-10-08", "l": "À la découverte de la boutique Maam Nature à Dakar", "a": "maam_nature"}, {"c": "Dd6WQN4IhM3", "t": "Reel", "d": "2026-09-30", "l": "Nouvelle unité de transformation à Sindia", "a": "maam_nature"}, {"c": "DdlnyCAFoHB", "t": "Post", "d": "2026-09-22", "l": "", "a": "maam_nature"}, {"c": "DdYmGa3j_2l", "t": "Reel", "d": "2026-09-17", "l": "Disponible chez American Food Store", "a": "maam_nature"}, {"c": "DdTg7x5lgA1", "t": "Post", "d": "2026-09-15", "l": "", "a": "maam_nature"}, {"c": "DdHI0j9Frv9", "t": "Post", "d": "2026-09-10", "l": "", "a": "maam_nature"}, {"c": "DdBhk22jkR0", "t": "Post", "d": "2026-09-08", "l": "", "a": "maam_nature"}, {"c": "Dc5xVEbArfx", "t": "Reel", "d": "2026-09-05", "l": "Sauver les mangues perdues chaque saison", "a": "maam_nature"}, {"c": "DcvkrNIDhTH", "t": "Post", "d": "2026-09-01", "l": "", "a": "maam_nature"}, {"c": "DclLC4MDLMR", "t": "Reel", "d": "2026-08-28", "l": "Comment une mangue devient une tranche séchée", "a": "maam_nature"}, {"c": "DcdsX4OjiHR", "t": "Post", "d": "2026-08-25", "l": "", "a": "maam_nature"}, {"c": "Db8tpJMlH8w", "t": "Post", "d": "2026-08-12", "l": "", "a": "maam_nature"}, {"c": "Db8Xj2dFdBz", "t": "Reel", "d": "2026-08-12", "l": "La paille pour préserver nos forêts", "a": "maam_nature"}, {"c": "Dbn5hHCIngb", "t": "Post", "d": "2026-08-04", "l": "", "a": "maam_nature"}, {"c": "Dbc4RrIItDk", "t": "Reel", "d": "2026-07-31", "l": "Défis Nature, le jeu de cartes biodiversité", "a": "maam_nature"}, {"c": "DaVFNycjp7-", "t": "Post", "d": "2026-07-03", "l": "", "a": "maam_nature"}, {"c": "DaKsvsut07K", "t": "Reel", "d": "2026-06-29", "l": "La pomme de cajou, un trésor méconnu", "a": "maam_nature"}, {"c": "DaAwmQmkqB9", "t": "Reel", "d": "2026-06-25", "l": "Le conseil du jour : redécouvrir la pomme cajou", "a": "maam_nature"}, {"c": "DZxM_9uF0Tb", "t": "Post", "d": "2026-06-19", "l": "", "a": "maam_nature"}, {"c": "DZpNN8mDKeC", "t": "Reel", "d": "2026-06-16", "l": "Summer Bazaar de Dakar Women's Group", "a": "maam_nature"}, {"c": "DZcdH5HDurk", "t": "Post", "d": "2026-06-11", "l": "", "a": "maam_nature"}, {"c": "DZZ0dBFoNz_", "t": "Reel", "d": "2026-06-10", "l": "La valorisation de l'environnement au cœur de Maam Nature", "a": "maam_nature"}, {"c": "DY2tD6oAUFZ", "t": "Post", "d": "2026-05-27", "l": "", "a": "maam_nature"}, {"c": "DYtwxYvlhQW", "t": "Post", "d": "2026-05-24", "l": "", "a": "maam_nature"}, {"c": "DYo5bdECnl7", "t": "Reel", "d": "2026-05-22", "l": "Réunion avec la coopérative Jappo Liggey", "a": "maam_nature"}, {"c": "DYjdlW5FofW", "t": "Post", "d": "2026-05-20", "l": "", "a": "maam_nature"}, {"c": "DX_sLVYjDO8", "t": "Post", "d": "2026-05-06", "l": "", "a": "maam_nature"}, {"c": "DX6iytdDI57", "t": "Post", "d": "2026-05-04", "l": "", "a": "maam_nature"}, {"c": "DXyh1kcjCvd", "t": "Post", "d": "2026-05-01", "l": "", "a": "maam_nature"}, {"c": "DXwOI9jjMYQ", "t": "Post", "d": "2026-04-30", "l": "", "a": "maam_nature"}, {"c": "DXrOdIulKU8", "t": "Reel", "d": "2026-04-28", "l": "Maam Nature au Dakar Farmers Market", "a": "maam_nature"}, {"c": "DXb-eSKjC7k", "t": "Post", "d": "2026-04-22", "l": "", "a": "maam_nature"}, {"c": "DXWbA9nDOWW", "t": "Post", "d": "2026-04-20", "l": "", "a": "maam_nature"}, {"c": "DXMJOBejIuO", "t": "Post", "d": "2026-04-16", "l": "", "a": "maam_nature"}, {"c": "DXHN7NhiPfx", "t": "Reel", "d": "2026-04-14", "l": "La boutique de Toubacouta avec Madeleine", "a": "maam_nature"}]};
-
-/* ===== OUTILS ===== */
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
 $('#year').textContent=new Date().getFullYear();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let io;
 
-/* ===== FONDS ===== */
-{const BGS=[['noir','Noir'],['blanc','Blanc'],['gris','Gris'],['papier','Papier']];let i=0;
- try{const v=localStorage.getItem('pf-bg');const k=BGS.findIndex(b=>b[0]===v);if(k>=0)i=k}catch(e){}
- const apply=()=>{document.documentElement.dataset.bg=BGS[i][0];$('#bglabel').textContent='Fond : '+BGS[i][1];$$('#bgbtn .sw i').forEach((d,j)=>d.classList.toggle('on',j===i));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()};
- $('#bgbtn').onclick=()=>{i=(i+1)%BGS.length;apply();try{localStorage.setItem('pf-bg',BGS[i][0])}catch(e){}};apply();}
-/* ===== NAV ===== */
-const nav=$('#nav'), burger=$('.burger');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
-burger.onclick=()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
-$$('.links a').forEach(a=>a.onclick=()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false)});
-const links=$$('.links a');
-const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-$$('[data-section]').forEach(s=>secObs.observe(s));
+/* ---- Fonds ---- */
+const BGS=[['noir','Noir'],['blanc','Blanc'],['gris','Gris'],['papier','Papier']];
+let bi=Math.max(0,BGS.findIndex(b=>b[0]===document.documentElement.dataset.bg));
+let tt;$('#bgbtn').onclick=()=>{bi=(bi+1)%BGS.length;const k=BGS[bi][0];document.documentElement.dataset.bg=k;try{localStorage.setItem('pf-bg',k)}catch(e){}
+  const t=$('#bgtoast');t.textContent='Fond : '+BGS[bi][1];t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1400);
+  const m=$('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()};
 
-/* ===== INSTAGRAM : index ===== */
+/* ---- Nav ---- */
+const top=$('#top'),pill=$('#pill'),ind=$('.ind',pill),links=$$('a',pill);
+const moveInd=a=>{if(!a)return;ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px'};
+addEventListener('scroll',()=>{top.classList.toggle('solid',scrollY>30);$('#totop').classList.toggle('on',scrollY>900)},{passive:true});
+$('#burger').onclick=()=>{const o=top.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+links.forEach(a=>a.addEventListener('click',()=>{top.classList.remove('open');$('#burger').setAttribute('aria-expanded',false)}));
+const map={accueil:'accueil',projets:'projets',photos:'projets',videos:'projets',youtube:'projets',apropos:'apropos',expertises:'expertises',outils:'expertises',contact:'contact'};
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||!e.target.id)return;const id=map[e.target.id]||e.target.id;links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+id));moveInd(links.find(l=>l.classList.contains('on')))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('[data-sec]').forEach(s=>secObs.observe(s));
+addEventListener('load',()=>moveInd(links.find(l=>l.classList.contains('on'))));addEventListener('resize',()=>moveInd(links.find(l=>l.classList.contains('on'))));
+$('#totop').onclick=()=>scrollTo({top:0});
+
+/* ---- Instagram : index ---- */
 const ALL=[...IG.nebeday,...IG.maam].sort((a,b)=>b.d.localeCompare(a.d));
-const dedup=[];{const seen=new Set();for(const p of ALL){if(!seen.has(p.c)){seen.add(p.c);dedup.push(p)}}}
+const dedup=[];{const s=new Set();for(const p of ALL)if(!s.has(p.c)){s.add(p.c);dedup.push(p)}}
 const byId=Object.fromEntries(dedup.map(p=>[p.c,p]));
 const dirOf=p=>p.a==='nebeday'?'nebeday':'maam-nature';
 const igUrl=p=>`https://www.instagram.com/${p.a}/${p.t==='Reel'?'reel':'p'}/${p.c}/`;
 const accName=p=>p.a==='nebeday'?'Nébéday':'Maam Nature';
+const yr=d=>d.slice(0,4);
 
-/* ===== VISUELS ===== */
-VISUAL_IDS.map(c=>byId[c]).filter(Boolean).forEach(p=>DESIGNS.push({f:`projets/${dirOf(p)}/${p.c}.jpg`,t:p.l||'Visuel Instagram',c:`${accName(p)} · Instagram · ${fmt(p.d)}`,k:'social',u:igUrl(p)}));
-const gal=$('#gallery');
-gal.innerHTML=DESIGNS.map((d,i)=>`<figure class="reveal" data-k="${d.k}" data-i="${i}" tabindex="0"><img src="${d.f}" alt="${esc(d.t)}" loading="lazy" decoding="async"><figcaption><b>${esc(d.t)}</b>${esc(d.c)}</figcaption></figure>`).join('');
-$('#vfilters').innerHTML=DCATS.map(([k,l],i)=>`<button type="button" data-k="${k}" aria-pressed="${i===0}">${l}<small>${k==='all'?DESIGNS.length:DESIGNS.filter(d=>d.k===k).length}</small></button>`).join('');
-$$('#vfilters button').forEach(b=>b.onclick=()=>{$$('#vfilters button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#gallery figure').forEach(f=>f.classList.toggle('hide',b.dataset.k!=='all'&&f.dataset.k!==b.dataset.k))});
+/* ---- Bandeau d'images de l'accueil ---- */
+{const pics=[...DESIGNS.slice(0,9).map(d=>d.f),...dedup.filter(p=>PHOTO_IDS.includes(p.c)).slice(0,9).map(p=>`projets/${dirOf(p)}/${p.c}.jpg`)];
+ const mix=[];for(let i=0;i<pics.length;i++){mix.push(pics[i%2?Math.floor(i/2)+9:Math.floor(i/2)]||pics[i])}
+ const h=mix.map(f=>`<img src="${f}" alt="" loading="lazy" decoding="async">`).join('');$('#strip').innerHTML=h+h;}
 
-/* ===== PHOTOS ===== */
-const PHOTOS=PHOTO_IDS.map(c=>byId[c]).filter(Boolean).map(p=>({f:`projets/${dirOf(p)}/${p.c}.jpg`,t:p.l||'Photo de terrain',c:`${accName(p)} · ${fmt(p.d)}`,u:igUrl(p)}));
-$('#pgrid').innerHTML=PHOTOS.map((d,i)=>`<figure class="reveal" data-i="${i}" tabindex="0"><img src="${d.f}" alt="${esc(d.t)}" loading="lazy" decoding="async"><figcaption>${esc(d.c)}</figcaption></figure>`).join('');
+/* ---- 01 Visuels ---- */
+const VIS=[...DESIGNS.map(d=>({...d,y:'2026'})),...VISUAL_IDS.map(c=>byId[c]).filter(Boolean).map(p=>({f:`projets/${dirOf(p)}/${p.c}.jpg`,t:p.l||'Post Instagram',c:`${accName(p)} · Instagram`,k:p.a==='nebeday'?'neb':'maam',y:yr(p.d),u:igUrl(p)}))];
+const VF=[['all','Tout'],['maam','Maam Nature'],['neb','Nébéday'],['motion','Motion design']];
+let vk='all',vShown=0;const VP=10;
+const vList=()=>VIS.filter(d=>vk==='all'||d.k===vk);
+const vCard=(d,i,idx)=>`<a class="card${i%5===2?' wide':''} rv" data-i="${idx}" tabindex="0"><div class="im"><img src="${d.f}" alt="${esc(d.t)}" loading="lazy" decoding="async"></div><div class="meta"><div><h3>${esc(d.t)}</h3><small>${esc(d.c)} · ${d.y}</small></div><span class="arrow" aria-hidden="true">→</span></div></a>`;
+const vRender=(reset)=>{const L=vList();if(reset){vShown=0;$('#vcards').innerHTML=''}const n=L.slice(vShown,vShown+VP);$('#vcards').insertAdjacentHTML('beforeend',n.map((d,i)=>vCard(d,vShown+i,VIS.indexOf(d))).join(''));vShown+=n.length;$('#vmore').hidden=vShown>=L.length;observe()};
+$('#vf').innerHTML=VF.map(([k,l],i)=>`<button type="button" data-k="${k}" aria-pressed="${i===0}">${l}<small>${k==='all'?VIS.length:VIS.filter(d=>d.k===k).length}</small></button>`).join('');
+$$('#vf button').forEach(b=>b.onclick=()=>{$$('#vf button').forEach(x=>x.setAttribute('aria-pressed',x===b));vk=b.dataset.k;vRender(true)});
+$('#vmore').onclick=()=>vRender(false);
 
-/* ===== LIGHTBOX ===== */
-const lb=$('#lightbox'); let lbList=[], lbI=0;
-const lbShow=()=>{const d=lbList[lbI];$('img',lb).src=d.f;$('img',lb).alt=d.t;$('p',lb).innerHTML=`<b>${esc(d.t)}</b> · ${esc(d.c)}`+(d.u?` · <a href="${d.u}" target="_blank" rel="noopener">Voir sur Instagram ↗</a>`:'')};
-const lbOpen=(list,i)=>{lbList=list;lbI=i;lbShow();lb.classList.add('open');$('.lb-close').focus()};
-const visible=()=>$$('#gallery figure:not(.hide)').map(f=>DESIGNS[f.dataset.i]);
-gal.addEventListener('click',e=>{const f=e.target.closest('figure');if(f){const v=visible();lbOpen(v,v.indexOf(DESIGNS[f.dataset.i]))}});
-gal.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=e.target.closest('figure');if(f){const v=visible();lbOpen(v,v.indexOf(DESIGNS[f.dataset.i]))}}});
-const pg=$('#pgrid');
-pg.addEventListener('click',e=>{const f=e.target.closest('figure');if(f)lbOpen(PHOTOS,+f.dataset.i)});
-pg.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=e.target.closest('figure');if(f)lbOpen(PHOTOS,+f.dataset.i)}});
-const step=n=>{lbI=(lbI+n+lbList.length)%lbList.length;lbShow()};
-$('.lb-prev').onclick=()=>step(-1);$('.lb-next').onclick=()=>step(1);
-lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('lb-close'))lb.classList.remove('open')};
+/* ---- 02 Photos ---- */
+const PH=PHOTO_IDS.map(c=>byId[c]).filter(Boolean).map(p=>({f:`projets/${dirOf(p)}/${p.c}.jpg`,t:p.l||'Photo de terrain',c:`${accName(p)} · ${fmt(p.d)}`,u:igUrl(p)}));
+$('#pgrid').innerHTML=PH.map((d,i)=>`<figure class="rv" data-i="${i}" tabindex="0"><img src="${d.f}" alt="${esc(d.t)}" loading="lazy" decoding="async"><figcaption>${esc(d.c)}</figcaption></figure>`).join('');
+
+/* ---- 03 Vidéos + reels ---- */
+$('#vgrid').innerHTML=VIDEOS.map(v=>`<article class="vid rv"><video src="${v.f}#t=0.5" controls preload="metadata" playsinline></video><div><b>${esc(v.t)}</b><small>${esc(v.s)}</small></div></article>`).join('');
+const REELS=dedup.filter(p=>p.t==='Reel');let rShown=0;
+$('#rcount').textContent=REELS.length+' reels';
+const rRender=()=>{const n=REELS.slice(rShown,rShown+12);$('#rgrid').insertAdjacentHTML('beforeend',n.map(p=>`<a class="rv" href="${igUrl(p)}" target="_blank" rel="noopener" aria-label="${esc((p.l||'Reel')+' — '+fmt(p.d))}"><img src="projets/${dirOf(p)}/${p.c}.jpg" alt="" loading="lazy" decoding="async"><span class="pl" aria-hidden="true">▶</span><span class="cp">${esc(p.l||'Reel')}<small>${accName(p)} · ${fmt(p.d)}</small></span></a>`).join(''));rShown+=n.length;$('#rmore').hidden=rShown>=REELS.length;observe()};
+$('#rmore').onclick=rRender;rRender();
+
+/* ---- 04 YouTube ---- */
+$('#ytgrid').innerHTML=YT.map(([id,t])=>`<a class="rv" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="im"><img src="youtube/${id}.jpg" alt="Miniature : ${esc(t)}" loading="lazy" decoding="async"></div><span>${esc(t)}</span></a>`).join('');
+
+/* ---- 08 Outils ---- */
+const T1=[['Ps','Photoshop','Retouche & visuels'],['Ai','Illustrator','Vectoriel'],['Pr','Premiere Pro','Montage vidéo'],['Cc','CapCut','Reels & sous-titres'],['Ca','Canva','Déclinaisons rapides'],['Fg','Figma','Maquettes UI'],['Wp','WordPress','Sites web'],['Ga','Google Ads','Publicité']];
+const T2=[['Cl','Claude','IA · rédaction & code'],['Ag','Antigravity','IA · développement'],['Gm','Gemini','IA · recherche'],['Hg','HeyGen','IA · avatars vidéo'],['Cu','Cursor','IA · code'],['Mb','Meta Business','Réseaux sociaux'],['An','Google Analytics','Mesure'],['Yt','YouTube Studio','Statistiques']];
+const tool=([i,n,s])=>`<div class="tool"><i>${i}</i><span><b>${n}</b><small>${s}</small></span></div>`;
+$('#t1').innerHTML=(T1.map(tool).join('')).repeat(2);$('#t2').innerHTML=(T2.map(tool).join('')).repeat(2);
+
+/* ---- Lightbox ---- */
+const lb=$('#lb');let L=[],li=0;
+const show=()=>{const d=L[li];$('img',lb).src=d.f;$('img',lb).alt=d.t;$('p',lb).innerHTML=`<b>${esc(d.t)}</b> · ${esc(d.c)}`+(d.u?` · <a href="${d.u}" target="_blank" rel="noopener">Voir sur Instagram ↗</a>`:'')};
+const open=(list,i)=>{L=list;li=i;show();lb.classList.add('open');$('.lbx').focus()};
+const step=n=>{li=(li+n+L.length)%L.length;show()};
+$('.lbp').onclick=()=>step(-1);$('.lbn').onclick=()=>step(1);
+lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('lbx'))lb.classList.remove('open')};
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const hook=(sel,list,find)=>{const g=$(sel);const go=e=>{const el=e.target.closest('[data-i]');if(el){const arr=list();open(arr,find(arr,+el.dataset.i))}};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter')go(e)})};
+hook('#vcards',vList,(arr,i)=>Math.max(0,arr.indexOf(VIS[i])));
+hook('#pgrid',()=>PH,(arr,i)=>i);
 
-/* ===== VIDÉOS ===== */
-$('#vgrid').innerHTML=VIDEOS.map(v=>`<article class="vcard reveal${v.w?' wide':''}"><video src="${v.f}#t=0.5" controls preload="metadata" playsinline onerror="this.outerHTML='<div class=vmissing>Vidéo à ajouter :<br>${v.f}</div>'"></video><div><b>${esc(v.t)}</b><small>${esc(v.s)}</small></div></article>`).join('');
+/* ---- Formulaire ---- */
+$('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.reportValidity())return;const v=Object.fromEntries(new FormData(f));
+  const body=`Bonjour Georges,\n\n${v.msg}\n\n— ${v.nom}${v.org?' ('+v.org+')':''}\n${v.email}${v.tel?' · '+v.tel:''}\nType : ${v.type} · Délai : ${v.delai}`;
+  const href=`mailto:ndenegeorgesmichelngor@gmail.com?subject=${encodeURIComponent('Projet : '+v.type+' — '+v.nom)}&body=${encodeURIComponent(body)}`;
+  const ok=$('#ok');ok.style.display='block';ok.innerHTML=`Votre message est prêt. <a href="${href}">Ouvrir ma messagerie →</a> ou écrivez directement à ndenegeorgesmichelngor@gmail.com.`;location.href=href});
 
-/* ===== REELS ===== */
-const REELS=dedup.filter(p=>p.t==='Reel'); let rShown=0; const RPAGE=12;
-$('#reelcount').textContent=REELS.length+' reels';
-const reelCard=(p,i)=>`<a style="--d:${i}" href="${igUrl(p)}" target="_blank" rel="noopener" aria-label="${esc((p.l||'Reel')+' — '+fmt(p.d))}"><img src="projets/${dirOf(p)}/${p.c}.jpg" alt="" loading="lazy" decoding="async"><span class="acc">${accName(p)}</span><span class="play" aria-hidden="true">▶</span><span class="cap">${esc(p.l||'Reel')}<small>${fmt(p.d)}</small></span></a>`;
-const rRender=()=>{const n=REELS.slice(rShown,rShown+RPAGE);$('#rgrid').insertAdjacentHTML('beforeend',n.map(reelCard).join(''));rShown+=n.length;$('#rmore').hidden=rShown>=REELS.length};
-$('#rmore').onclick=rRender; rRender();
-
-/* ===== YOUTUBE ===== */
-$('#ytgrid').innerHTML=YT.map(([id,t])=>`<a class="reveal" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><img src="youtube/${id}.jpg" alt="Miniature : ${esc(t)}" loading="lazy" decoding="async"><span>${esc(t)}</span></a>`).join('');
-
-/* ===== ANIMATIONS ===== */
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const revObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');$$('[data-count]',e.target).forEach(countUp);revObs.unobserve(e.target)}),{threshold:.12});
-$$('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.07+'s';revObs.observe(el)});
-function countUp(el){const end=+el.dataset.count;if(reduce){el.textContent=end;return}const t0=performance.now();const f=t=>{const p=Math.min((t-t0)/1600,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+(p===1&&end>9?'+':'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-
-if(!reduce){
-  const bigs=$$('.big[data-speed]');let tick=false;
-  addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{bigs.forEach(b=>b.style.transform=`translateY(${scrollY*b.dataset.speed}px)`);tick=false})},{passive:true});
-  const orbs=$$('.orb');
-  addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;orbs.forEach((o,i)=>o.style.translate=`${x*(i+1)*22}px ${y*(i+1)*22}px`)},{passive:true});
-}
-/* Étincelles autour de la photo */
-{const st=$('.stage');for(let i=0;i<18;i++){const sp=document.createElement('i');sp.className='spark';sp.style.left=(20+Math.random()*60)+'%';sp.style.top=(15+Math.random()*70)+'%';sp.style.animationDelay=(Math.random()*4)+'s';sp.style.animationDuration=(3+Math.random()*3)+'s';st.appendChild(sp)}}
-/* Barre de progression */
-{const pb=$('.progress');addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;pb.style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true})}
-if(!reduce&&matchMedia('(hover:hover)').matches){
-  const phs=$$('.photo');
-  addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;phs.forEach(ph=>{ph.style.setProperty('--px',(x*-18)+'px');ph.style.setProperty('--py',(y*-10)+'px')})},{passive:true});
-  const tilt=el=>{el.classList.add('tilt');el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(6px)`});el.addEventListener('mouseleave',()=>el.style.transform='')};
-  $$('#gallery figure,.vcard,.glass,.about-card,.ytgrid a').forEach(tilt);
-}
-/* Curseur + boutons magnétiques (souris uniquement) */
-if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
-  const c=$('.cursor'),d=$('.cursor-dot');let cx=0,cy=0,tx=0,ty=0;
-  addEventListener('mousemove',e=>{c.style.opacity=d.style.opacity=1;tx=e.clientX;ty=e.clientY;d.style.transform=`translate(${tx-3}px,${ty-3}px)`},{passive:true});
-  (function loop(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;c.style.transform=`translate(${cx-19}px,${cy-19}px)`;requestAnimationFrame(loop)})();
-  c.style.left=c.style.top=d.style.left=d.style.top='0';c.style.translate=d.style.translate='0 0';
-  document.addEventListener('mouseover',e=>c.classList.toggle('big',!!e.target.closest('a,button,figure')));
-  $$('.btn,.filters button').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
+/* ---- Animations : mots, apparitions, compteurs, badge ---- */
+$$('[data-words]').forEach(h=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w))f.append(w);else{const s=document.createElement('span');s.textContent=w;f.append(s)}});c.replaceWith(f)}else walk(c)})};walk(h);$$('span',h).forEach((s,i)=>s.style.transitionDelay=(i*0.06)+'s')});
+function observe(){if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');$$('[data-count]',e.target).forEach(count);if(e.target.dataset.count)count(e.target);io.unobserve(e.target)}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+  $$('.rv:not(.in),[data-words]:not(.in)').forEach((el,i)=>{if(!el.dataset.o){el.dataset.o=1;if(el.classList.contains('rv'))el.style.transitionDelay=((i%4)*0.06)+'s';io.observe(el)}})}
+function count(el){if(el.dataset.done)return;el.dataset.done=1;const end=+el.dataset.count;if(reduce){el.textContent=end;return}const t0=performance.now();const f=t=>{const p=Math.min((t-t0)/1600,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+vRender(true);observe();
+if(!reduce&&matchMedia('(hover:hover)').matches){const b=$('#badge');b.parentElement.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;b.style.animation='none';b.style.transform=`rotate(${x*8}deg)`});b.parentElement.addEventListener('mouseleave',()=>{b.style.animation='';b.style.transform=''})}
 }
 </script>
 </body>
