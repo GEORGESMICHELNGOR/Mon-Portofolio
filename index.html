@@ -148,6 +148,31 @@ h2{font-family:var(--display);font-weight:900;font-size:clamp(3rem,9vw,7rem);lin
 .gallery figcaption b{display:block;font-family:var(--display);font-size:1.35rem;letter-spacing:.02em;font-weight:800}
 .gallery figure.hide{display:none}
 
+
+/* Rangement par groupes */
+.grp{margin-top:3rem}
+.grp.hide{display:none}
+.grp-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:1.1rem;margin-bottom:1.2rem}
+.grp-head h3{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,2.8vw,2.2rem);letter-spacing:.01em;line-height:1}
+.grp-head span{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.grp-head p{color:var(--muted);font-size:.9rem;margin-top:.35rem}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
+.tiles figure{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2);cursor:zoom-in;margin:0;animation:pop .6s cubic-bezier(.2,.8,.2,1) both}
+.tiles.tall figure{aspect-ratio:9/16}
+.tiles figure img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tiles figure:hover img{transform:scale(1.05)}
+.tiles figcaption{position:absolute;inset:auto 0 0 0;padding:.8rem .9rem;background:rgba(0,0,0,.75);color:#fff;font-size:.8rem;line-height:1.3;opacity:0;transform:translateY(8px);transition:.3s}
+.tiles figcaption b{display:block;font-weight:600;font-size:.9rem}
+.tiles figure:hover figcaption,.tiles figure:focus-visible figcaption{opacity:1;transform:none}
+@media (hover:none){.tiles figcaption{opacity:1;transform:none}}
+.tiles .extra{display:none}
+.tiles.open .extra{display:block}
+.reels .extra{display:none}
+.reels.open .extra{display:block}
+.grp .more-wrap{margin-top:1.3rem}
+.grp .reels{grid-template-columns:repeat(6,1fr)}
+@media (max-width:900px){.grp .reels{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,1fr);gap:.6rem}.grp .reels{grid-template-columns:repeat(2,1fr)}.videos{grid-template-columns:repeat(2,1fr);gap:.7rem}.grp-head{flex-direction:column;gap:.3rem}}
 /* Vidéos */
 .videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem}
 .vcard{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
@@ -397,7 +422,7 @@ h2.in .w>i{transform:none}
   <h2 class="grad-text reveal">MES VISUELS</h2>
   <p class="lead reveal" style="margin-bottom:2rem">Affiches, visuels produits, campagnes et posts pour les réseaux sociaux de <b>Maam Nature</b> et <b>Nébéday</b>.</p>
   <div class="filters reveal" role="group" aria-label="Filtrer les visuels" id="vfilters"></div>
-  <div class="gallery" id="gallery"></div>
+  <div id="vgroups"></div>
 </section>
 
 <section class="block" id="photos" data-section>
@@ -411,10 +436,8 @@ h2.in .w>i{transform:none}
   <p class="kicker reveal">Tournage, montage & motion</p>
   <h2 class="grad-text reveal">MES VIDÉOS</h2>
   <p class="lead reveal" style="margin-bottom:2rem">Portraits, reportages, vidéos promotionnelles et habillages animés, tournés et montés pour Nébéday et Maam Nature.</p>
-  <div class="videos" id="vgrid"></div>
-  <h3 class="sub reveal">Reels publiés sur Instagram <small id="reelcount"></small></h3>
-  <div class="reels" id="rgrid"></div>
-  <div class="more-wrap"><button class="btn ghost" id="rmore" type="button">Voir plus de reels</button></div>
+  <div class="filters reveal" role="group" aria-label="Filtrer les vidéos" id="vidfilters"></div>
+  <div id="vidgroups"></div>
 </section>
 
 <section class="block" id="youtube" data-section>
@@ -551,11 +574,23 @@ const igUrl=p=>`https://www.instagram.com/${p.a}/${p.t==='Reel'?'reel':'p'}/${p.
 const accName=p=>p.a==='nebeday'?'Nébéday':'Maam Nature';
 
 /* ===== VISUELS ===== */
-VISUAL_IDS.map(c=>byId[c]).filter(Boolean).forEach(p=>DESIGNS.push({f:`projets/${dirOf(p)}/${p.c}.jpg`,t:p.l||'Visuel Instagram',c:`${accName(p)} · Instagram · ${fmt(p.d)}`,k:'social',u:igUrl(p)}));
-const gal=$('#gallery');
-gal.innerHTML=DESIGNS.map((d,i)=>`<figure class="reveal" data-k="${d.k}" data-i="${i}" tabindex="0"><img src="${d.f}" alt="${esc(d.t)}" loading="lazy" decoding="async"><figcaption><b>${esc(d.t)}</b>${esc(d.c)}</figcaption></figure>`).join('');
-$('#vfilters').innerHTML=DCATS.map(([k,l],i)=>`<button type="button" data-k="${k}" aria-pressed="${i===0}">${l}<small>${k==='all'?DESIGNS.length:DESIGNS.filter(d=>d.k===k).length}</small></button>`).join('');
-$$('#vfilters button').forEach(b=>b.onclick=()=>{$$('#vfilters button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#gallery figure').forEach(f=>f.classList.toggle('hide',b.dataset.k!=='all'&&f.dataset.k!==b.dataset.k))});
+VISUAL_IDS.map(c=>byId[c]).filter(Boolean).forEach(p=>DESIGNS.push({f:`projets/${dirOf(p)}/${p.c}.jpg`,t:p.l||'Visuel Instagram',c:`${accName(p)} · Instagram · ${fmt(p.d)}`,k:'social',a:p.a,u:igUrl(p)}));
+const more=(n)=>`<div class="more-wrap"><button class="btn ghost" type="button" data-more>${n>1?`Voir les ${n} autres`:'Voir le dernier'}</button></div>`;
+const wireMore=root=>$$('[data-more]',root).forEach(bt=>bt.onclick=()=>{const g=bt.closest('.grp');$('.tiles,.reels',g).classList.add('open');bt.parentNode.remove()});
+const VLIMIT=8; const lim=(n,L)=>n-L>=3?L:n;
+const VGROUPS=[
+ {id:'maam',tags:'maam',h:'Maam Nature — campagnes & produits',p:'Noël, marché, recettes et idées cadeaux',items:DESIGNS.filter(d=>d.k==='maam')},
+ {id:'neb',tags:'neb',h:'Nébéday — campagne 1 200 000 arbres',p:'Visuel final et propositions',items:DESIGNS.filter(d=>d.k==='neb')},
+ {id:'motion',tags:'motion',tall:1,h:'Motion design — reel confiture de papaye',p:'Écrans du reel animé',items:DESIGNS.filter(d=>d.k==='motion')},
+ {id:'igneb',tags:'neb social',h:'Posts Instagram — Nébéday',p:'Visuels publiés sur @nebeday',items:DESIGNS.filter(d=>d.k==='social'&&d.a==='nebeday')},
+ {id:'igmaam',tags:'maam social',h:'Posts Instagram — Maam Nature',p:'Visuels publiés sur @maam_nature',items:DESIGNS.filter(d=>d.k==='social'&&d.a!=='nebeday')},
+].filter(g=>g.items.length);
+$('#vgroups').innerHTML=VGROUPS.map((g,gi)=>`<div class="grp" data-tags="${g.tags}" data-g="${gi}"><div class="grp-head"><div><h3>${esc(g.h)}</h3><p>${esc(g.p)}</p></div><span>${g.items.length} visuel${g.items.length>1?'s':''}</span></div><div class="tiles${g.tall?' tall':''}">${g.items.map((d,i)=>`<figure data-i="${i}" tabindex="0" class="${i>=lim(g.items.length,VLIMIT)?'extra':''}" style="animation-delay:${(i%VLIMIT)*40}ms"><img src="${d.f}" alt="${esc(d.t)}" loading="lazy" decoding="async"><figcaption><b>${esc(d.t)}</b>${esc(d.c)}</figcaption></figure>`).join('')}</div>${lim(g.items.length,VLIMIT)<g.items.length?more(g.items.length-VLIMIT):''}</div>`).join('');
+wireMore($('#vgroups'));
+const VF=[['all','Tout'],['maam','Maam Nature'],['neb','Nébéday'],['motion','Motion design'],['social','Posts Instagram']];
+const setupFilters=(bar,root,list,count,unit)=>{bar.innerHTML=list.map(([k,l],i)=>`<button type="button" data-k="${k}" aria-pressed="${i===0}">${l}<small>${count(k)}</small></button>`).join('');
+ $$('button',bar).forEach(b=>b.onclick=()=>{$$('button',bar).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.grp',root).forEach(g=>g.classList.toggle('hide',b.dataset.k!=='all'&&!g.dataset.tags.split(' ').includes(b.dataset.k)))})};
+setupFilters($('#vfilters'),$('#vgroups'),VF,k=>VGROUPS.filter(g=>k==='all'||g.tags.split(' ').includes(k)).reduce((n,g)=>n+g.items.length,0));
 
 /* ===== PHOTOS ===== */
 const PHOTOS=PHOTO_IDS.map(c=>byId[c]).filter(Boolean).map(p=>({f:`projets/${dirOf(p)}/${p.c}.jpg`,t:p.l||'Photo de terrain',c:`${accName(p)} · ${fmt(p.d)}`,u:igUrl(p)}));
@@ -565,9 +600,9 @@ $('#pgrid').innerHTML=PHOTOS.map((d,i)=>`<figure class="reveal" data-i="${i}" ta
 const lb=$('#lightbox'); let lbList=[], lbI=0;
 const lbShow=()=>{const d=lbList[lbI];$('img',lb).src=d.f;$('img',lb).alt=d.t;$('p',lb).innerHTML=`<b>${esc(d.t)}</b> · ${esc(d.c)}`+(d.u?` · <a href="${d.u}" target="_blank" rel="noopener">Voir sur Instagram ↗</a>`:'')};
 const lbOpen=(list,i)=>{lbList=list;lbI=i;lbShow();lb.classList.add('open');$('.lb-close').focus()};
-const visible=()=>$$('#gallery figure:not(.hide)').map(f=>DESIGNS[f.dataset.i]);
-gal.addEventListener('click',e=>{const f=e.target.closest('figure');if(f){const v=visible();lbOpen(v,v.indexOf(DESIGNS[f.dataset.i]))}});
-gal.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=e.target.closest('figure');if(f){const v=visible();lbOpen(v,v.indexOf(DESIGNS[f.dataset.i]))}}});
+const vgOpen=e=>{const f=e.target.closest('figure');if(!f)return;const g=VGROUPS[f.closest('.grp').dataset.g];lbOpen(g.items,+f.dataset.i)};
+$('#vgroups').addEventListener('click',vgOpen);
+$('#vgroups').addEventListener('keydown',e=>{if(e.key==='Enter')vgOpen(e)});
 const pg=$('#pgrid');
 pg.addEventListener('click',e=>{const f=e.target.closest('figure');if(f)lbOpen(PHOTOS,+f.dataset.i)});
 pg.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=e.target.closest('figure');if(f)lbOpen(PHOTOS,+f.dataset.i)}});
@@ -577,18 +612,28 @@ lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('lb-close'))lb.clas
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 
 /* ===== VIDÉOS ===== */
-$('#vgrid').innerHTML=VIDEOS.map(v=>`<article class="vcard reveal${v.w?' wide':''}"><video src="${v.f}#t=0.5" controls preload="metadata" playsinline onerror="this.outerHTML='<div class=vmissing>Vidéo à ajouter :<br>${v.f}</div>'"></video><div><b>${esc(v.t)}</b><small>${esc(v.s)}</small></div></article>`).join('');
-
-/* ===== REELS ===== */
-const REELS=dedup.filter(p=>p.t==='Reel'); let rShown=0; const RPAGE=12;
-$('#reelcount').textContent=REELS.length+' reels';
-const reelCard=(p,i)=>`<a style="--d:${i}" href="${igUrl(p)}" target="_blank" rel="noopener" aria-label="${esc((p.l||'Reel')+' — '+fmt(p.d))}"><img src="projets/${dirOf(p)}/${p.c}.jpg" alt="" loading="lazy" decoding="async"><span class="acc">${accName(p)}</span><span class="play" aria-hidden="true">▶</span><span class="cap">${esc(p.l||'Reel')}<small>${fmt(p.d)}</small></span></a>`;
-const rRender=()=>{const n=REELS.slice(rShown,rShown+RPAGE);$('#rgrid').insertAdjacentHTML('beforeend',n.map(reelCard).join(''));rShown+=n.length;$('#rmore').hidden=rShown>=REELS.length};
-$('#rmore').onclick=rRender; rRender();
+VIDEOS.forEach(v=>v.g=/intro|outro|papaye/.test(v.f)?'motion':'rep');
+const vcard=v=>`<article class="vcard"><video src="${v.f}#t=0.5" controls preload="metadata" playsinline onerror="this.outerHTML='<div class=vmissing>Vidéo à ajouter</div>'"></video><div><b>${esc(v.t)}</b><small>${esc(v.s)}</small></div></article>`;
+const REELS=dedup.filter(p=>p.t==='Reel'); const RLIMIT=12;
+const reelCard=(p,i)=>`<a class="${i>=RLIMIT?'extra':''}" style="--d:${i%RLIMIT}" href="${igUrl(p)}" target="_blank" rel="noopener" aria-label="${esc((p.l||'Reel')+' — '+fmt(p.d))}"><img src="projets/${dirOf(p)}/${p.c}.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span><span class="cap">${esc(p.l||'Reel')}<small>${fmt(p.d)}</small></span></a>`;
+const VIDG=[
+ {tags:'rep',h:'Reportages & portraits',p:'Tournage et montage sur le terrain',n:VIDEOS.filter(v=>v.g==='rep'),kind:'v'},
+ {tags:'motion',h:'Motion design & habillage',p:'Reel animé, intro et outro de marque',n:VIDEOS.filter(v=>v.g==='motion'),kind:'v'},
+ {tags:'rneb',h:'Reels Instagram — Nébéday',p:'Publiés sur @nebeday · s\'ouvrent sur Instagram',n:REELS.filter(p=>p.a==='nebeday'),kind:'r'},
+ {tags:'rmaam',h:'Reels Instagram — Maam Nature',p:'Publiés sur @maam_nature · s\'ouvrent sur Instagram',n:REELS.filter(p=>p.a!=='nebeday'),kind:'r'},
+].filter(g=>g.n.length);
+$('#vidgroups').innerHTML=VIDG.map(g=>`<div class="grp" data-tags="${g.tags}"><div class="grp-head"><div><h3>${esc(g.h)}</h3><p>${esc(g.p)}</p></div><span>${g.n.length} ${g.kind==='v'?'vidéo':'reel'}${g.n.length>1?'s':''}</span></div>${g.kind==='v'?`<div class="videos">${g.n.map(vcard).join('')}</div>`:`<div class="reels">${g.n.map(reelCard).join('')}</div>${g.n.length>RLIMIT?more(g.n.length-RLIMIT):''}`}</div>`).join('');
+wireMore($('#vidgroups'));
+setupFilters($('#vidfilters'),$('#vidgroups'),[['all','Tout'],['rep','Reportages'],['motion','Motion design'],['rneb','Reels Nébéday'],['rmaam','Reels Maam Nature']],k=>VIDG.filter(g=>k==='all'||g.tags===k).reduce((n,g)=>n+g.n.length,0));
 
 /* ===== YOUTUBE ===== */
 $('#ytgrid').innerHTML=YT.map(([id,t])=>`<a class="reveal" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><img src="youtube/${id}.jpg" alt="Miniature : ${esc(t)}" loading="lazy" decoding="async"><span>${esc(t)}</span></a>`).join('');
 
+
+/* Titre PORT/FOLIO : chaque lettre reste visible */
+{const bigs=$$('.hero .big');const m=document.createElement('span');m.setAttribute('aria-hidden','true');m.style.cssText='position:absolute;left:-9999px;top:0;white-space:nowrap;visibility:hidden;font-weight:900;letter-spacing:-.01em;line-height:1';document.body.append(m);
+ const fit=()=>{bigs.forEach(b=>b.style.fontSize='');const cs=getComputedStyle(bigs[0]);const fs=parseFloat(cs.fontSize);m.style.fontFamily=cs.fontFamily;m.style.fontSize=fs+'px';const max=Math.min(innerWidth,bigs[0].clientWidth||innerWidth)*.94;let w=0;['PORT','FOLIO'].forEach(t=>{m.textContent=t;w=Math.max(w,m.getBoundingClientRect().width)});let t=w>max?fs*max/w:fs;if(innerWidth>innerHeight)t=Math.min(t,innerHeight*.4);if(t<fs)bigs.forEach(b=>b.style.fontSize=t+'px')};
+ fit();addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);}
 /* ===== ANIMATIONS ===== */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const revObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');$$('[data-count]',e.target).forEach(countUp);revObs.unobserve(e.target)}),{threshold:.12});
@@ -610,7 +655,7 @@ if(!reduce&&matchMedia('(hover:hover)').matches){
   const phs=$$('.photo');
   addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;phs.forEach(ph=>{ph.style.setProperty('--px',(x*-18)+'px');ph.style.setProperty('--py',(y*-10)+'px')})},{passive:true});
   const tilt=el=>{el.classList.add('tilt');el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(6px)`});el.addEventListener('mouseleave',()=>el.style.transform='')};
-  $$('#gallery figure,.vcard,.glass,.about-card,.ytgrid a').forEach(tilt);
+  $$('.vcard,.glass,.about-card,.ytgrid a').forEach(tilt);
 }
 /* Curseur + boutons magnétiques (souris uniquement) */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
